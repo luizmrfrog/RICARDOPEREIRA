@@ -35,8 +35,7 @@ python3 -m http.server 8080
 Versões antigas ficam em [`archives/`](archives/README.md). Para criar um novo snapshot:
 
 ```bash
-mkdir -p "archives/snapshot-$(date +%Y-%m-%d)"
-cp -R index.html css js images "archives/snapshot-$(date +%Y-%m-%d)/"
+./scripts/backup-site.sh
 ```
 
 ## Atualizar o site
