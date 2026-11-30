@@ -114,7 +114,7 @@
   // Scroll reveal progressivo (se o navegador não suportar, o conteúdo permanece visível)
   if ('IntersectionObserver' in window){
     var alvosReveal = document.querySelectorAll(
-      'h2.art-title, .genre-card, .step-item, .mirror-card, .plan-card, .prof-card, ' +
+      'h2.art-title, .genre-card, .programa-item, .step-item, .mirror-card, .plan-card, .prof-card, ' +
       '.faq-item, .testi-card, .stat-box, .essay-card, .bonus-panel, .video-mock, .info-strip, ' +
       '.dates-box, .quote-banner, .vagas-panel, .final-cta-conteudo, .bonus-mockup, .ratifica-mockup, .antes-depois-item'
     );
