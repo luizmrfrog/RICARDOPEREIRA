@@ -1,0 +1,1190 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Redação na Prática — Mentoria para Concursos | Ricardo Pereira</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,500&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#132244;
+    --navy:#0e2a5e;
+    --navy-2:#0a1f47;
+    --paper:#fff8ec;
+    --paper-2:#ffedd1;
+    --line:#f0d9ad;
+    --slate:#51577a;
+    --red:#ff4d3d;
+    --red-dark:#e0311f;
+    --orange:#ff8a2b;
+    --gold:#ffb400;
+    --gold-light:#ffcf4d;
+    --white:#ffffff;
+    --serif:'Newsreader', serif;
+    --sans:'IBM Plex Sans', sans-serif;
+    --mono:'IBM Plex Mono', monospace;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family:var(--sans);
+    color:var(--ink);
+    background:var(--paper);
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  img,svg{max-width:100%;display:block;}
+  a{color:inherit;}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 28px;}
+
+  /* ---------- reduced motion ---------- */
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important; transition:none !important;}
+  }
+
+  /* ---------- movimento (scroll reveal + utilitários) ---------- */
+  .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease, transform .7s ease;}
+  .reveal.in-view{opacity:1;transform:translateY(0);}
+  @keyframes flutuar-1{0%,100%{transform:translate(0,0);}50%{transform:translate(-16px,18px);}}
+  @keyframes flutuar-2{0%,100%{transform:translate(0,0);}50%{transform:translate(14px,-16px);}}
+  @keyframes flutuar-3{0%,100%{transform:translate(0,0) scale(1);}50%{transform:translate(-8px,-10px) scale(1.12);}}
+  @keyframes respirar{0%,100%{transform:scale(1);opacity:.85;}50%{transform:scale(1.06);opacity:1;}}
+  @keyframes brilho-passar{0%{background-position:-140% 0;}100%{background-position:240% 0;}}
+
+  /* ---------- texturas de fundo (grão de papel / grade) ---------- */
+  .textura-papel{
+    background-image:
+      radial-gradient(rgba(19,34,68,.05) 1px, transparent 1px),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.045'/%3E%3C/svg%3E");
+    background-size:13px 13px, 180px 180px;
+  }
+  .textura-navy{
+    background-image:
+      repeating-linear-gradient(0deg, rgba(255,255,255,.035) 0 1px, transparent 1px 42px),
+      repeating-linear-gradient(90deg, rgba(255,255,255,.035) 0 1px, transparent 1px 42px),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");
+  }
+
+  /* ---------- vidro (glassmorphism) ---------- */
+  .vidro-claro{
+    background-color:rgba(255,255,255,.6);
+    backdrop-filter:blur(16px) saturate(160%);
+    -webkit-backdrop-filter:blur(16px) saturate(160%);
+    border:1px solid rgba(255,255,255,.7);
+  }
+  .vidro-escuro{
+    background-color:rgba(255,255,255,.07);
+    backdrop-filter:blur(16px) saturate(150%);
+    -webkit-backdrop-filter:blur(16px) saturate(150%);
+    border:1px solid rgba(255,255,255,.16);
+  }
+
+  /* ---------- header ---------- */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(255,248,236,.78);
+    backdrop-filter:blur(14px) saturate(160%);
+    -webkit-backdrop-filter:blur(14px) saturate(160%);
+    border-bottom:1px solid var(--line);
+    transition:box-shadow .25s ease, background .25s ease;
+  }
+  header.scrolled{
+    background:rgba(255,248,236,.92);
+    box-shadow:0 12px 30px -18px rgba(19,34,68,.35);
+  }
+  .header-inner{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:16px 28px;max-width:1080px;margin:0 auto;
+  }
+  .brand{display:flex;align-items:center;gap:10px;font-family:var(--serif);font-weight:600;font-size:1.15rem;color:var(--navy);}
+  .brand-logo{height:38px;width:auto;display:block;object-fit:contain;}
+  .brand-fallback{display:none;align-items:center;gap:10px;}
+  .brand-mark{
+    width:34px;height:34px;border-radius:50%;
+    background:var(--navy);color:var(--gold-light);
+    display:flex;align-items:center;justify-content:center;
+    font-family:var(--serif);font-style:italic;font-size:1.1rem;
+  }
+  .brand small{display:block;font-family:var(--sans);font-weight:500;font-size:.62rem;letter-spacing:.06em;color:var(--slate);}
+  nav.main-nav{display:flex;gap:26px;font-size:.9rem;color:var(--navy);}
+  nav.main-nav a{text-decoration:none;border-bottom:1px solid transparent;padding-bottom:2px;}
+  nav.main-nav a:hover{border-bottom-color:var(--red);}
+  .cta-btn{
+    background:linear-gradient(135deg,var(--orange),var(--red));color:var(--white);border:none;
+    padding:12px 22px;border-radius:999px;font-weight:700;font-size:.9rem;
+    cursor:pointer;text-decoration:none;white-space:nowrap;
+    box-shadow:0 6px 0 var(--red-dark);
+    transition:transform .12s ease, box-shadow .12s ease;
+  }
+  .cta-btn:hover{transform:translateY(-2px);box-shadow:0 8px 0 var(--red-dark);}
+  .cta-btn:active{transform:translateY(2px);box-shadow:0 3px 0 var(--red-dark);}
+  .cta-btn.ghost{background:transparent;color:var(--navy);border:1.5px solid var(--navy);box-shadow:none;}
+  .cta-btn.ghost:hover{transform:none;background:rgba(14,42,94,.06);}
+  @media(max-width:820px){ nav.main-nav{display:none;} }
+
+  /* ---------- hero ---------- */
+  .hero{
+    background:linear-gradient(175deg,var(--navy) 0%,var(--navy) 55%,#123a7d 100%);
+    color:var(--white);
+    position:relative;
+    overflow:hidden;
+    padding:64px 0 0;
+  }
+  .hero::before{
+    content:"";position:absolute;inset:0;
+    background-image:
+      radial-gradient(circle at 88% 8%, rgba(255,180,0,.28), transparent 40%),
+      radial-gradient(circle at 6% 92%, rgba(255,77,61,.22), transparent 42%),
+      radial-gradient(circle at 60% 70%, rgba(255,138,43,.10), transparent 50%),
+      repeating-linear-gradient(0deg, rgba(255,255,255,.03) 0 1px, transparent 1px 42px),
+      repeating-linear-gradient(90deg, rgba(255,255,255,.03) 0 1px, transparent 1px 42px);
+    pointer-events:none;
+  }
+  .hero-orb{position:absolute;border-radius:50%;filter:blur(70px);pointer-events:none;z-index:0;}
+  .hero-orb-1{width:360px;height:360px;top:-120px;right:-80px;background:radial-gradient(circle,rgba(255,180,0,.32),transparent 70%);animation:flutuar-1 15s ease-in-out infinite;}
+  .hero-orb-2{width:300px;height:300px;bottom:-140px;left:-60px;background:radial-gradient(circle,rgba(255,77,61,.26),transparent 70%);animation:flutuar-2 18s ease-in-out infinite;}
+  .hero-confetti{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:0;}
+  .hero-confetti span{position:absolute;border-radius:50%;opacity:.55;animation:flutuar-3 7s ease-in-out infinite;}
+  .hero-confetti span:nth-child(1){width:14px;height:14px;background:var(--gold);top:12%;left:38%;animation-delay:.2s;}
+  .hero-confetti span:nth-child(2){width:9px;height:9px;background:var(--red);top:68%;left:44%;animation-delay:1.4s;}
+  .hero-confetti span:nth-child(3){width:11px;height:11px;background:var(--orange);top:30%;left:8%;animation-delay:2.6s;}
+  .hero-confetti span:nth-child(4){width:7px;height:7px;background:var(--gold-light);top:80%;left:20%;animation-delay:.8s;}
+  .hero-confetti span:nth-child(5){width:16px;height:16px;background:var(--red);opacity:.25;top:8%;left:60%;animation-delay:3.2s;}
+  .hero-grid{
+    display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center;
+    position:relative;z-index:1;
+  }
+  @media(max-width:980px){
+    .hero-grid{ grid-template-columns:1fr; gap:32px; }
+    .hero-grid > .essay-card{ order:-1; }
+  }
+  .badge{
+    display:inline-flex;align-items:center;gap:8px;
+    background:rgba(255,180,0,.14);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+    border:1px solid rgba(255,207,77,.55);color:var(--gold-light);
+    padding:6px 14px;border-radius:999px;font-size:.78rem;font-weight:600;
+    margin-bottom:22px;
+  }
+  .badge::before{content:"§";font-family:var(--serif);font-size:1rem;color:var(--gold);}
+  .hero h1{
+    font-family:var(--serif);font-weight:500;font-size:clamp(2.1rem,4.4vw,3.35rem);
+    line-height:1.12;margin:0 0 20px;letter-spacing:-.01em;
+  }
+  .hero h1 em{font-style:italic;color:var(--gold-light);}
+  .hero p.lead{font-size:1.08rem;line-height:1.6;color:#d6d9e6;max-width:46ch;margin:0 0 28px;}
+  .hero-ctas{display:flex;gap:14px;margin-bottom:36px;flex-wrap:wrap;}
+  .stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:540px;}
+  .stat-box{
+    background:rgba(255,255,255,.08);backdrop-filter:blur(12px) saturate(150%);-webkit-backdrop-filter:blur(12px) saturate(150%);
+    border:1px solid rgba(255,255,255,.16);border-radius:8px;padding:16px 14px;border-top:3px solid var(--gold);
+    transition:transform .25s ease, background .25s ease;
+  }
+  .stat-box:hover{transform:translateY(-4px);background:rgba(255,255,255,.13);}
+  .stat-box:nth-child(2){border-top-color:var(--red);}
+  .stat-box:nth-child(3){border-top-color:var(--orange);}
+  .stat-box .num{font-family:var(--serif);font-size:1.4rem;color:var(--gold-light);font-weight:700;}
+  .stat-box .label{font-size:.78rem;color:#c7cce2;margin-top:2px;}
+
+  /* foto do professor no hero */
+  .essay-card{
+    background:var(--white);color:var(--ink);border-radius:16px;
+    position:relative;overflow:hidden;
+    box-shadow:0 24px 60px -18px rgba(0,0,0,.55);
+    transform:rotate(1.2deg);
+    aspect-ratio:985 / 1322;
+    transition:transform .35s ease, box-shadow .35s ease;
+  }
+  .essay-card:hover{transform:rotate(0deg) translateY(-4px);box-shadow:0 30px 70px -18px rgba(0,0,0,.6);}
+  .essay-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 22%;display:block;}
+  .essay-card .foto-fallback{
+    display:none;position:absolute;inset:0;flex-direction:column;align-items:center;justify-content:center;gap:10px;
+    font-family:var(--sans);font-size:.78rem;letter-spacing:.04em;text-transform:uppercase;color:var(--slate);
+    background:linear-gradient(160deg,#f2e6cf,#e2d2ab);text-align:center;
+  }
+  .essay-card .foto-fallback svg{width:42px;height:42px;opacity:.6;}
+  @media(max-width:980px){
+    .essay-card{
+      transform:none;
+      width:min(64vw, 270px);
+      margin:0 auto;
+    }
+  }
+  @media(max-width:420px){
+    .essay-card{ width:min(58vw, 220px); }
+  }
+
+  .hero-bottom-space{height:46px;}
+
+  /* ---------- article sections ---------- */
+  section.article{padding:76px 0;border-bottom:1px solid var(--line);position:relative;background-color:var(--paper);}
+  section.article.tom-b{background-color:var(--paper-2);}
+  section.article.dark{background-color:var(--navy);color:var(--white);border-bottom:none;}
+  .mark-squiggle{color:var(--red);margin-bottom:14px;}
+  section.article.dark .mark-squiggle{color:var(--gold-light);}
+  h2.art-title{
+    font-family:var(--serif);font-weight:500;font-size:clamp(1.6rem,3vw,2.15rem);
+    color:var(--navy);margin:0 0 8px;line-height:1.2;
+  }
+  section.article.dark h2.art-title{color:var(--white);}
+  .art-kicker{
+    display:inline-block;font-family:var(--sans);font-weight:700;font-size:.76rem;
+    letter-spacing:.06em;text-transform:uppercase;color:var(--red);margin:0 0 10px;
+  }
+  .art-rule{width:56px;height:4px;background:var(--red);margin:0 0 22px;border-radius:4px;position:relative;overflow:hidden;}
+  .art-rule::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.65),transparent);background-size:60% 100%;animation:brilho-passar 3.2s ease-in-out infinite;}
+  p.art-sub{font-size:1.05rem;color:var(--slate);max-width:60ch;line-height:1.65;margin:0 0 30px;}
+  section.article.dark p.art-sub{color:#c6cadd;}
+
+  /* three genres */
+  .genre-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+  .genre-card{
+    background-color:rgba(255,255,255,.62);
+    backdrop-filter:blur(14px) saturate(150%);-webkit-backdrop-filter:blur(14px) saturate(150%);
+    border:1px solid rgba(255,255,255,.8);border-radius:14px;
+    padding:28px 22px 24px;position:relative;border-top:5px solid var(--red);
+    box-shadow:0 14px 30px -22px rgba(19,34,68,.4);
+    transition:transform .3s ease, box-shadow .3s ease;
+  }
+  .genre-card:hover{transform:translateY(-6px);box-shadow:0 26px 44px -22px rgba(19,34,68,.45);}
+  
+  .genre-card .g-index{font-family:var(--mono);font-size:.72rem;color:var(--red);margin-bottom:10px;display:block;}
+  
+  .genre-card h3{font-family:var(--serif);font-size:1.18rem;margin:0 0 10px;color:var(--navy);font-weight:600;}
+  .genre-card p{font-size:.9rem;color:var(--slate);line-height:1.55;margin:0;}
+  @media(max-width:860px){ .genre-grid{grid-template-columns:1fr;} }
+
+  .proportion-note{
+    margin-top:26px;border-left:4px solid var(--gold);padding:14px 18px;
+    background:rgba(255,237,209,.7);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+    font-size:.9rem;color:var(--ink);border-radius:0 10px 10px 0;
+  }
+
+  /* diferencial / espelho */
+  .diff-layout{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start;}
+  .check-list{list-style:none;margin:0;padding:0;}
+  .check-list li{
+    display:flex;gap:12px;padding:12px 0;border-bottom:1px dashed var(--line);font-size:.95rem;color:var(--ink);
+  }
+  .check-list li:last-child{border-bottom:none;}
+
+  .mirror-card{
+    background-color:rgba(255,255,255,.62);
+    backdrop-filter:blur(16px) saturate(150%);-webkit-backdrop-filter:blur(16px) saturate(150%);
+    border:1px solid rgba(255,255,255,.8);border-radius:16px;overflow:hidden;
+    box-shadow:0 18px 40px -22px rgba(16,26,54,.35);
+    transition:transform .3s ease, box-shadow .3s ease;
+  }
+  .mirror-card:hover{transform:translateY(-5px);}
+  .mirror-head{background:var(--navy);color:var(--white);padding:14px 20px;font-family:var(--serif);font-size:.95rem;letter-spacing:.02em;}
+  .mirror-row{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:1px solid var(--line);}
+  .mirror-row:last-of-type{border-bottom:none;}
+  .mirror-row .crit-name{font-weight:600;color:var(--navy);font-size:.92rem;}
+  .mirror-row .crit-desc{font-size:.78rem;color:var(--slate);margin-top:3px;max-width:32ch;}
+  .mirror-row .crit-score{font-family:var(--serif);font-size:1.5rem;color:var(--red);font-weight:600;}
+  .mirror-total{display:flex;justify-content:space-between;align-items:center;background:rgba(255,237,209,.75);padding:16px 20px;}
+  .mirror-total span:first-child{font-weight:600;color:var(--navy);}
+  .mirror-total .total-score{background:var(--navy);color:var(--gold-light);font-family:var(--mono);font-weight:700;padding:6px 16px;border-radius:999px;}
+  @media(max-width:860px){ .diff-layout{grid-template-columns:1fr;} }
+
+  /* bonus */
+  .bonus-panel{
+    background:linear-gradient(135deg,var(--red) 0%,var(--orange) 100%);
+    background-image:linear-gradient(135deg,var(--red) 0%,var(--orange) 100%), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.06'/%3E%3C/svg%3E");
+    border-radius:16px;padding:40px;color:var(--white);
+    display:grid;grid-template-columns:1.2fr .8fr;gap:36px;align-items:center;
+    box-shadow:0 24px 50px -22px rgba(224,49,31,.55);
+    position:relative;overflow:hidden;
+  }
+  .bonus-panel::after{
+    content:"";position:absolute;top:-40%;right:-10%;width:60%;height:180%;
+    background:radial-gradient(circle,rgba(255,255,255,.16),transparent 65%);
+    animation:flutuar-3 9s ease-in-out infinite;pointer-events:none;
+  }
+  .price-row{display:flex;align-items:baseline;gap:14px;margin:18px 0 22px;flex-wrap:wrap;}
+  .price-old{font-size:1.2rem;color:rgba(255,255,255,.65);text-decoration:line-through;font-family:var(--mono);}
+  .price-new{font-family:var(--serif);font-size:2.3rem;color:#fff6dc;font-weight:700;}
+  .bonus-feats{display:flex;gap:0;border-top:1px solid rgba(255,255,255,.28);border-bottom:1px solid rgba(255,255,255,.28);position:relative;z-index:1;}
+  .bonus-feat{flex:1;padding:16px 10px;text-align:center;border-right:1px solid rgba(255,255,255,.28);}
+  .bonus-feat:last-child{border-right:none;}
+  .bonus-feat .f-label{color:#fff6dc;font-weight:700;font-size:.92rem;}
+  .bonus-feat .f-sub{font-size:.76rem;color:rgba(255,255,255,.85);margin-top:3px;}
+  .bonus-visual{
+    background-color:rgba(255,248,236,.88);
+    backdrop-filter:blur(14px) saturate(150%);-webkit-backdrop-filter:blur(14px) saturate(150%);
+    border:1px solid rgba(255,255,255,.5);
+    border-radius:10px;padding:22px;color:var(--ink);
+    font-family:var(--serif);position:relative;z-index:1;
+    transition:transform .3s ease;
+  }
+  .bonus-visual:hover{transform:translateY(-4px) rotate(-.6deg);}
+  .bonus-visual .cover{
+    background:var(--navy);color:var(--white);border-radius:8px;padding:20px 16px;text-align:center;
+    font-weight:600;letter-spacing:.03em;margin-bottom:14px;
+  }
+  .bonus-visual ul{margin:0;padding-left:18px;font-family:var(--sans);font-size:.85rem;color:var(--slate);line-height:1.9;}
+  .bonus-mockup{
+    grid-column:1 / -1;
+    margin-top:28px;
+    position:relative;
+    aspect-ratio:1500 / 760;
+    border-radius:12px;
+    overflow:hidden;
+    background-color:rgba(255,255,255,.14);
+    backdrop-filter:blur(10px) saturate(140%);-webkit-backdrop-filter:blur(10px) saturate(140%);
+    border:1px solid rgba(255,255,255,.3);
+    box-shadow:0 20px 44px -22px rgba(0,0,0,.4);
+  }
+  .bonus-mockup img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;}
+  .bonus-mockup .mockup-fallback{
+    display:none;position:absolute;inset:0;flex-direction:column;align-items:center;justify-content:center;gap:10px;
+    font-family:var(--mono);font-size:.72rem;letter-spacing:.05em;text-transform:uppercase;text-align:center;color:rgba(255,255,255,.8);
+  }
+  .bonus-mockup .mockup-fallback svg{width:34px;height:34px;opacity:.7;}
+  @media(max-width:860px){ .bonus-mockup{grid-column:1;} }
+  @media(max-width:860px){ .bonus-panel{grid-template-columns:1fr;padding:28px 22px;} .bonus-feats{flex-direction:column;} .bonus-feat{border-right:none;border-bottom:1px solid rgba(255,255,255,.14);} }
+
+  /* live correction */
+  .live-layout{display:grid;grid-template-columns:.95fr 1.05fr;gap:44px;align-items:center;}
+  .video-mock{
+    background:var(--navy);border-radius:8px;overflow:hidden;position:relative;aspect-ratio:16/10;
+    display:flex;align-items:center;justify-content:center;color:var(--white);
+    box-shadow:0 24px 50px -24px rgba(19,34,68,.6);
+    text-decoration:none;cursor:pointer;
+    transition:transform .3s ease, box-shadow .3s ease;
+  }
+  .video-mock:hover{transform:translateY(-5px);box-shadow:0 30px 60px -24px rgba(19,34,68,.65);}
+  .video-mock .face-thumb{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
+  .video-mock .face{
+    width:100%;height:100%;background:
+      radial-gradient(circle at 50% 38%, #d9a675 0 14%, transparent 15%),
+      linear-gradient(160deg,#243257,#101a36),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.06'/%3E%3C/svg%3E");
+    position:absolute;inset:0;
+  }
+  .video-mock .play{
+    position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+    width:56px;height:56px;border-radius:50%;background:rgba(255,255,255,.94);
+    display:flex;align-items:center;justify-content:center;color:var(--navy);font-size:1.1rem;
+    z-index:2;box-shadow:0 10px 22px rgba(0,0,0,.4);
+    transition:transform .25s ease, background .25s ease;
+  }
+  .video-mock:hover .play{transform:translate(-50%,-50%) scale(1.1);background:#fff;}
+  .video-mock .bar{position:absolute;bottom:0;left:0;right:0;background:rgba(0,0,0,.4);backdrop-filter:blur(6px);padding:10px 16px;display:flex;justify-content:space-between;font-size:.75rem;color:#dfe2ee;z-index:1;}
+  .video-mock .rec{position:absolute;top:14px;left:14px;background:var(--red);color:#fff;font-size:.68rem;padding:3px 8px;border-radius:2px;display:flex;align-items:center;gap:6px;z-index:1;}
+  .video-mock .rec::before{content:"";width:6px;height:6px;border-radius:50%;background:#fff;animation:respirar 1.6s ease-in-out infinite;}
+  @media(max-width:860px){ .live-layout{grid-template-columns:1fr;} }
+
+  /* plans */
+  .plans-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;}
+  .plan-card{
+    background-color:rgba(255,255,255,.62);
+    backdrop-filter:blur(16px) saturate(150%);-webkit-backdrop-filter:blur(16px) saturate(150%);
+    border:1px solid rgba(255,255,255,.8);border-radius:16px;padding:30px 28px;position:relative;
+    transition:transform .3s ease, box-shadow .3s ease;
+    box-shadow:0 14px 30px -24px rgba(19,34,68,.35);
+  }
+  .plan-card:hover{transform:translateY(-6px);box-shadow:0 26px 46px -24px rgba(19,34,68,.4);}
+  .plan-card.featured{border-color:var(--orange);border-width:2px;box-shadow:0 24px 48px -22px rgba(255,138,43,.55);}
+  .plan-card.featured:hover{box-shadow:0 32px 58px -22px rgba(255,138,43,.6);}
+  .plan-flag{position:absolute;top:-13px;right:22px;background:linear-gradient(135deg,var(--orange),var(--red));color:#fff;font-size:.68rem;font-weight:700;padding:6px 14px;border-radius:999px;letter-spacing:.03em;}
+  .plan-dur{font-family:var(--mono);font-size:.8rem;color:var(--slate);margin-bottom:6px;}
+  .plan-price{font-family:var(--serif);font-size:2.2rem;color:var(--navy);font-weight:600;margin-bottom:2px;}
+  .plan-price span{font-size:.95rem;color:var(--slate);font-family:var(--sans);font-weight:400;}
+  .plan-save{color:var(--red);font-size:.85rem;margin:10px 0 0;}
+  .plan-list{list-style:none;padding:0;margin:22px 0 26px;}
+  .plan-list li{display:flex;gap:10px;padding:9px 0;border-bottom:1px solid rgba(240,217,173,.7);font-size:.92rem;}
+  .plan-list li::before{content:"✓";color:var(--red);font-weight:700;}
+  .plan-btn{
+    display:block;width:100%;text-align:center;padding:13px;border-radius:999px;
+    font-weight:600;font-size:.92rem;text-decoration:none;cursor:pointer;border:1.5px solid var(--navy);color:var(--navy);
+    transition:transform .2s ease, background .2s ease, color .2s ease;
+  }
+  .plan-btn:hover{transform:translateY(-2px);background:var(--navy);color:#fff;}
+  .plan-card.featured .plan-btn{background:linear-gradient(135deg,var(--orange),var(--red));color:#fff;border-color:transparent;}
+  .plan-card.featured .plan-btn:hover{filter:brightness(1.08);}
+  @media(max-width:860px){ .plans-grid{grid-template-columns:1fr;} }
+
+  /* prazos */
+  .info-strip{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid rgba(255,255,255,.7);border-radius:14px;overflow:hidden;background-color:rgba(255,255,255,.62);backdrop-filter:blur(14px) saturate(150%);-webkit-backdrop-filter:blur(14px) saturate(150%);margin-bottom:22px;}
+  .info-cell{padding:18px 22px;border-right:1px solid var(--line);}
+  .info-cell:last-child{border-right:none;}
+  .info-cell .k{font-family:var(--mono);font-size:.7rem;color:var(--slate);letter-spacing:.04em;margin-bottom:6px;}
+  .info-cell .v{font-weight:600;color:var(--navy);font-size:1rem;}
+  .dates-box{background:rgba(255,237,209,.75);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:14px;padding:22px 26px;border-left:5px solid var(--red);}
+  .dates-box h4{margin:0 0 12px;font-family:var(--serif);color:var(--navy);font-weight:600;}
+  .dates-box p.foot{margin:14px 0 0;font-size:.88rem;color:var(--slate);}
+  @media(max-width:700px){ .info-strip{grid-template-columns:1fr;} .info-cell{border-right:none;border-bottom:1px solid var(--line);} }
+
+  /* professor */
+  .prof-card{
+    display:grid;grid-template-columns:220px 1fr;gap:32px;
+    background-color:rgba(255,255,255,.62);
+    backdrop-filter:blur(16px) saturate(150%);-webkit-backdrop-filter:blur(16px) saturate(150%);
+    border:1px solid rgba(255,255,255,.8);border-radius:16px;padding:32px;align-items:start;position:relative;
+    box-shadow:0 18px 40px -26px rgba(19,34,68,.35);
+  }
+  .prof-photo{
+    aspect-ratio:1/1;border-radius:14px;border:1px solid var(--line);
+    background:linear-gradient(160deg,#e7dfc9,#cbb98a);
+    display:flex;align-items:center;justify-content:center;font-family:var(--serif);color:var(--navy);font-size:2.6rem;font-weight:600;
+    overflow:hidden;position:relative;
+  }
+  .prof-photo img{width:100%;height:100%;object-fit:cover;object-position:center top;}
+  .prof-name{font-family:var(--serif);font-size:1.4rem;color:var(--navy);font-weight:600;margin:0 0 4px;}
+  .prof-role{color:var(--red);font-size:.82rem;letter-spacing:.03em;margin:0 0 14px;}
+  .prof-bio{color:var(--slate);font-size:.96rem;line-height:1.65;max-width:60ch;margin:0 0 18px;}
+  .prof-tags{display:flex;flex-wrap:wrap;gap:10px;}
+  .prof-tags span{border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:.8rem;color:var(--navy);background:rgba(255,237,209,.75);font-weight:600;}
+  .prof-seal{
+    position:absolute;top:-16px;right:32px;background:var(--red);color:#fff;
+    width:64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+    flex-direction:column;font-size:.62rem;font-weight:700;text-align:center;line-height:1.2;
+    box-shadow:0 8px 18px -8px rgba(178,58,44,.7);
+    animation:respirar 5s ease-in-out infinite;
+  }
+  @media(max-width:700px){ .prof-card{grid-template-columns:1fr;} .prof-photo{width:120px;} }
+
+  /* testimonials */
+  .testi-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;}
+  .testi-card{
+    aspect-ratio:16/9;background:var(--navy);border-radius:16px;position:relative;overflow:hidden;
+    display:flex;align-items:flex-end;padding:14px;color:#fff;text-decoration:none;
+    box-shadow:0 16px 34px -22px rgba(19,34,68,.5);
+    transition:transform .3s ease, box-shadow .3s ease;
+  }
+  .testi-card:hover{transform:translateY(-6px);box-shadow:0 26px 46px -22px rgba(19,34,68,.55);}
+  .testi-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
+  .testi-card::before{content:"";position:absolute;inset:0;background:linear-gradient(200deg,rgba(42,54,96,.35),rgba(12,20,40,.88));}
+  .testi-card .thumb-fallback{
+    position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:8px;
+    font-family:var(--mono);font-size:.68rem;letter-spacing:.05em;text-transform:uppercase;text-align:center;color:rgba(255,255,255,.6);
+  }
+  .testi-card .thumb-fallback svg{width:24px;height:24px;opacity:.6;}
+  .testi-card .play{
+    position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+    width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.94);
+    display:flex;align-items:center;justify-content:center;color:var(--navy);font-size:.9rem;
+    transition:transform .25s ease, background .25s ease;
+    box-shadow:0 8px 18px rgba(0,0,0,.35);
+  }
+  .testi-card:hover .play{transform:translate(-50%,-50%) scale(1.12);background:#fff;}
+
+  /* ---------- player de vídeo nativo (toca na própria página, sem sair para o YouTube) ---------- */
+  [data-yt]{cursor:pointer;}
+  [data-yt]:focus-visible{outline:3px solid var(--gold);outline-offset:2px;}
+  .yt-iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;}
+  .testi-card .meta{position:relative;z-index:1;font-size:.76rem;line-height:1.4;}
+  .testi-card .meta b{display:block;font-size:.85rem;}
+  @media(max-width:560px){ .testi-grid{grid-template-columns:1fr;} }
+
+  /* vagas */
+  .vagas-panel{
+    background:linear-gradient(135deg,#1a3a86,#0c1428);
+    background-image:linear-gradient(135deg,#1a3a86,#0c1428), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");
+    border-radius:18px;padding:32px 36px;display:flex;gap:28px;align-items:center;color:#fff;
+    border:2px dashed var(--gold);position:relative;overflow:hidden;
+  }
+  .vagas-count{font-family:var(--serif);color:var(--red);font-size:2.4rem;font-weight:700;line-height:1;}
+  .vagas-count small{font-family:var(--sans);font-size:1.1rem;color:#8890a8;font-weight:400;}
+  .vagas-label{font-family:var(--mono);font-size:.72rem;color:var(--gold-light);letter-spacing:.05em;margin-bottom:6px;}
+  .vagas-text{color:#d6d9e6;font-size:.95rem;max-width:44ch;}
+  @media(max-width:700px){ .vagas-panel{flex-direction:column;align-items:flex-start;} }
+
+  .final-cta{text-align:center;padding:60px 0 80px;position:relative;}
+  .final-cta::before{
+    content:"";position:absolute;left:50%;top:20%;width:520px;height:320px;transform:translate(-50%,-50%);
+    background:radial-gradient(ellipse,rgba(255,138,43,.16),transparent 70%);pointer-events:none;
+    animation:respirar 6s ease-in-out infinite;
+  }
+  .final-cta .wrap{position:relative;z-index:1;}
+  .final-cta h2{font-family:var(--serif);font-size:clamp(1.7rem,3.4vw,2.3rem);color:var(--navy);margin:0 0 14px;}
+  .final-cta p{color:var(--slate);margin:0 0 26px;}
+
+  footer{background-color:var(--navy);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");color:#9aa0b8;padding:34px 0;font-size:.82rem;}
+  .footer-inner{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;}
+
+  .wa-float{
+    position:fixed;bottom:22px;right:22px;width:56px;height:56px;border-radius:50%;
+    background:#2fae5c;color:#fff;display:flex;align-items:center;justify-content:center;
+    box-shadow:0 10px 24px -8px rgba(0,0,0,.45);z-index:60;text-decoration:none;font-size:1.5rem;
+    animation:respirar 2.6s ease-in-out infinite;
+    transition:transform .2s ease;
+  }
+  .wa-float:hover{transform:scale(1.08);animation-play-state:paused;}
+  .wa-ping{
+    position:absolute;top:-2px;right:-2px;width:15px;height:15px;border-radius:50%;
+    background:#22e06b;border:2.5px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.25);
+    animation:wa-piscar 1.5s ease-in-out infinite;
+  }
+  @keyframes wa-piscar{0%,100%{opacity:1;transform:scale(1);}50%{opacity:.35;transform:scale(.72);}}
+
+  /* ---------- wave dividers ---------- */
+  .wave-divider{display:block;width:100%;height:64px;margin:0;position:relative;line-height:0;}
+  .wave-divider svg{width:100%;height:100%;display:block;}
+  .wave-hero{margin-top:-2px;}
+
+  /* ---------- stats band ---------- */
+  .stats-band{background:var(--white);padding:0 0 8px;}
+  .stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-radius:18px;overflow:hidden;box-shadow:0 18px 40px -28px rgba(19,34,68,.35);margin-top:-56px;position:relative;z-index:2;}
+  .stats-item{
+    background-color:var(--navy);
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.06'/%3E%3C/svg%3E");
+    padding:26px 18px;text-align:center;border-right:1px solid rgba(255,255,255,.12);
+    transition:background .25s ease;
+  }
+  .stats-item:hover{background-color:#123a7d;}
+  
+  .stats-item:last-child{border-right:none;}
+  .stats-item .s-num{font-family:var(--serif);font-size:2.1rem;font-weight:700;color:#fff;}
+    .stats-item .s-label{font-size:.8rem;color:rgba(255,255,255,.85);margin-top:4px;}
+    @media(max-width:760px){ .stats-grid{grid-template-columns:repeat(2,1fr);margin-top:-30px;} .stats-item{border-right:none;border-bottom:1px solid rgba(255,255,255,.14);} }
+
+  /* ---------- icon chips (genre cards) ---------- */
+  .icon-chip{
+    width:50px;height:50px;border-radius:14px;display:flex;align-items:center;justify-content:center;
+    background:rgba(255,77,61,.1);margin-bottom:16px;
+  }
+  
+  .icon-chip svg{width:26px;height:26px;}
+
+  /* ---------- check-list icons ---------- */
+  .check-list li{align-items:flex-start;}
+  .check-list .check-ico{
+    width:22px;height:22px;border-radius:50%;flex-shrink:0;margin-top:1px;
+    display:flex;align-items:center;justify-content:center;color:#fff;
+  }
+  .check-list .check-ico{background:var(--red);}
+  .check-list .check-ico svg{width:12px;height:12px;}
+
+  /* ---------- como funciona timeline ---------- */
+  .timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;position:relative;}
+  .timeline::before{
+    content:"";position:absolute;top:27px;left:8%;right:8%;height:3px;
+    background:repeating-linear-gradient(90deg,var(--line) 0 10px,transparent 10px 18px);
+    z-index:0;
+  }
+  .step-item{position:relative;z-index:1;}
+  .step-num{
+    width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+    font-family:var(--serif);font-weight:700;font-size:1.3rem;color:#fff;margin-bottom:18px;
+    box-shadow:0 10px 22px -10px rgba(19,34,68,.5);
+    transition:transform .3s ease;
+  }
+  .step-item:hover .step-num{transform:scale(1.08) rotate(-4deg);}
+  .step-num{background:var(--navy);}
+  .step-item:nth-child(3) .step-num{background:var(--red);}
+  .step-item h4{font-family:var(--serif);font-size:1.05rem;color:var(--navy);margin:0 0 8px;font-weight:600;}
+  .step-item p{font-size:.88rem;color:var(--slate);line-height:1.55;margin:0;}
+  @media(max-width:860px){ .timeline{grid-template-columns:1fr;gap:30px;} .timeline::before{display:none;} }
+
+  /* ---------- pull quote ---------- */
+  .quote-banner{
+    background-color:rgba(255,237,209,.7);backdrop-filter:blur(12px) saturate(150%);-webkit-backdrop-filter:blur(12px) saturate(150%);
+    border-radius:18px;padding:38px 44px;position:relative;
+    margin-bottom:34px;border-left:6px solid var(--gold);
+  }
+  .quote-banner .qmark{font-family:var(--serif);font-size:3.2rem;color:var(--orange);line-height:0;position:absolute;top:26px;left:20px;opacity:.5;}
+  .quote-banner p{font-family:var(--serif);font-size:1.25rem;font-style:italic;color:var(--navy);line-height:1.55;margin:0 0 14px;padding-left:26px;}
+  .quote-banner .qauthor{font-size:.85rem;color:var(--slate);padding-left:26px;font-weight:600;}
+  .stars{color:var(--gold);letter-spacing:2px;margin-bottom:8px;padding-left:26px;font-size:.9rem;}
+
+  /* ---------- guarantee seal ---------- */
+  .guarantee-row{display:flex;align-items:center;gap:18px;margin:0 0 30px;flex-wrap:wrap;}
+  .seal{
+    width:78px;height:78px;border-radius:50%;flex-shrink:0;
+    background:conic-gradient(from 0deg, var(--red), var(--orange), var(--gold), var(--red));
+    display:flex;align-items:center;justify-content:center;padding:5px;
+    animation:girar-seal 14s linear infinite;
+  }
+  @keyframes girar-seal{to{transform:rotate(360deg);}}
+  .seal-inner{
+    width:100%;height:100%;border-radius:50%;background:var(--white);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    font-family:var(--serif);color:var(--navy);text-align:center;line-height:1.1;
+  }
+  .seal-inner b{font-size:1rem;}
+  .seal-inner span{font-size:.55rem;color:var(--slate);font-family:var(--sans);letter-spacing:.03em;}
+  .guarantee-text{font-size:.92rem;color:var(--slate);max-width:52ch;}
+  .guarantee-text b{color:var(--navy);}
+
+  /* ---------- FAQ ---------- */
+  .faq-list{max-width:760px;}
+  .faq-item{
+    background-color:rgba(255,255,255,.6);backdrop-filter:blur(12px) saturate(150%);-webkit-backdrop-filter:blur(12px) saturate(150%);
+    border:1px solid rgba(255,255,255,.75);border-radius:12px;
+    margin-bottom:12px;overflow:hidden;
+    transition:box-shadow .25s ease;
+  }
+  .faq-item:hover{box-shadow:0 14px 30px -22px rgba(19,34,68,.4);}
+  .faq-item summary{
+    list-style:none;cursor:pointer;padding:18px 22px;display:flex;justify-content:space-between;align-items:center;
+    font-weight:600;color:var(--navy);font-size:.98rem;
+  }
+  .faq-item summary::-webkit-details-marker{display:none;}
+  .faq-item summary::after{
+    content:"+";font-size:1.3rem;color:var(--red);font-weight:400;flex-shrink:0;margin-left:14px;
+    transition:transform .25s ease;
+  }
+  .faq-item[open] summary::after{content:"–";transform:rotate(180deg);}
+  .faq-item .faq-a{padding:0 22px 20px;color:var(--slate);font-size:.92rem;line-height:1.6;}
+
+  /* ---------- testimonial extras ---------- */
+  .testi-card .stars-mini{color:var(--gold);font-size:.7rem;margin-bottom:4px;position:relative;z-index:1;}
+
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <img src="logoricardo.webp" alt="Ricardo Pereira — Redação na Prática" class="brand-logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+      <div class="brand-fallback">
+        <span class="brand-mark">R</span>
+        <div>Ricardo Pereira<small>REDAÇÃO NA PRÁTICA</small></div>
+      </div>
+    </div>
+    <nav class="main-nav">
+      <a href="#treino">O que você treina</a>
+      <a href="#diferencial">Diferencial</a>
+      <a href="#planos">Planos</a>
+      <a href="#professor">Professor</a>
+      <a href="#faq">Dúvidas</a>
+    </nav>
+    <a href="#planos" class="cta-btn">Garantir minha vaga</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-orb hero-orb-1" aria-hidden="true"></div>
+  <div class="hero-orb hero-orb-2" aria-hidden="true"></div>
+  <div class="hero-confetti"><span></span><span></span><span></span><span></span><span></span></div>
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <span class="badge">Mentoria para concursos</span>
+        <h1>Redação é fácil!<br>Eu posso <em>te provar</em>.</h1>
+        <p class="hero-tagline" style="font-family:var(--serif);font-size:1.2rem;font-style:italic;color:var(--gold-light);margin:0 0 18px;">Você escreve, nós corrigimos.</p>
+        <p class="lead">Redação na Prática é a mentoria estruturada para o que a redação do seu concurso realmente cobra. Você escreve, o professor corrige — pessoalmente, com critério de banca.</p>
+        <div class="hero-ctas">
+          <a href="#planos" class="cta-btn">Garantir minha vaga</a>
+          <a href="#treino" class="cta-btn ghost">Ver o que você treina</a>
+        </div>
+        <div class="stat-row">
+          <div class="stat-box"><div class="num">3</div><div class="label">gêneros textuais treinados</div></div>
+          <div class="stat-box"><div class="num">7 dias</div><div class="label">prazo de correção</div></div>
+          <div class="stat-box"><div class="num">30</div><div class="label">vagas por turma</div></div>
+        </div>
+      </div>
+      <!-- Foto do professor: trocar pela imagem real -->
+      <div class="essay-card">
+        <img src="ricardo_foto_header.webp" alt="Ricardo Pereira" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+        <div class="foto-fallback" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+          Ricardo Pereira
+        </div>
+      </div>
+    </div>
+    <div class="hero-bottom-space"></div>
+  </div>
+  <div class="wave-divider wave-hero"><svg viewBox="0 0 1200 64" preserveAspectRatio="none"><path d="M0,32 C200,64 400,0 600,20 C800,40 1000,8 1200,30 L1200,64 L0,64 Z" fill="#fff8ec"></path></svg></div>
+</section>
+
+<section class="stats-band">
+  <div class="wrap">
+    <div class="stats-grid">
+      <div class="stats-item"><div class="s-num">15+</div><div class="s-label">anos de experiência</div></div>
+      <div class="stats-item"><div class="s-num">500+</div><div class="s-label">aprovados em concursos</div></div>
+      <div class="stats-item"><div class="s-num">7 dias</div><div class="s-label">prazo de correção</div></div>
+      <div class="stats-item"><div class="s-num">30</div><div class="s-label">vagas por turma</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="article textura-papel" id="treino">
+  <div class="wrap">
+    <div class="mark-squiggle"><svg viewBox="0 0 44 18" width="44" height="18"><path d="M2 12c4-9 8-9 11-2s7 7 11-2 8-9 11-2s6 7 7 2" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <h2 class="art-title">O que você treina</h2>
+    <div class="art-rule"></div>
+    <p class="art-sub">A redação de concurso cobra gêneros diferentes, cada um com critério próprio de avaliação. Você treina os três, na proporção certa para chegar preparado(a) em qualquer um deles.</p>
+    <div class="genre-grid">
+      <div class="genre-card">
+        <span class="icon-chip"><svg viewBox="0 0 24 24" fill="none" stroke="#ff4d3d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"></path></svg></span>
+        <span class="g-index">01</span>
+        <h3>Dissertação argumentativa</h3>
+        <p>Tese, argumentação e conclusão propositiva — o gênero mais cobrado, treinado com repertório sociocultural aplicável a temas atuais.</p>
+      </div>
+      <div class="genre-card">
+        <span class="icon-chip"><svg viewBox="0 0 24 24" fill="none" stroke="#ff4d3d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"></path><path d="M14 2v6h6"></path><path d="M9 13h6M9 17h6"></path></svg></span>
+        <span class="g-index">02</span>
+        <h3>Dissertação expositiva</h3>
+        <p>Exposição clara e objetiva de um tema técnico, sem opinião — foco em organização das ideias e domínio da norma culta.</p>
+      </div>
+      <div class="genre-card">
+        <span class="icon-chip"><svg viewBox="0 0 24 24" fill="none" stroke="#ff4d3d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m20 20-4.6-4.6"></path></svg></span>
+        <span class="g-index">03</span>
+        <h3>Estudo de caso</h3>
+        <p>Análise de uma situação concreta com aplicação de conhecimento técnico — o gênero que mais aproxima a redação da prática do cargo.</p>
+      </div>
+    </div>
+    <div class="proportion-note">Propostas e redações divididas entre os três gêneros, com correção individual e critério específico para cada um — na proporção que a sua prova realmente cobra.</div>
+  </div>
+</section>
+
+<section class="article textura-papel tom-b">
+  <div class="wrap">
+    <div class="mark-squiggle"><svg viewBox="0 0 44 18" width="44" height="18"><path d="M2 12c4-9 8-9 11-2s7 7 11-2 8-9 11-2s6 7 7 2" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <h2 class="art-title">Do zero à correção, passo a passo</h2>
+    <div class="art-rule"></div>
+    <p class="art-sub">Um ciclo simples que se repete a cada redação, para você sempre saber exatamente o que fazer.</p>
+    <div class="timeline">
+      <div class="step-item">
+        <div class="step-num">1</div>
+        <h4>Você recebe a proposta</h4>
+        <p>Tema e gênero definidos pelo professor, no padrão da sua banca.</p>
+      </div>
+      <div class="step-item">
+        <div class="step-num">2</div>
+        <h4>Escreve e envia</h4>
+        <p>No seu tempo, com o suporte do material e das aulas ao vivo.</p>
+      </div>
+      <div class="step-item">
+        <div class="step-num">3</div>
+        <h4>Professor corrige</h4>
+        <p>Anotação linha a linha, com o mesmo critério usado pelas bancas.</p>
+      </div>
+      <div class="step-item">
+        <div class="step-num">4</div>
+        <h4>Você recebe o espelho</h4>
+        <p>Nota por critério, pontos a melhorar e repertório para a próxima.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="article textura-papel" id="diferencial">
+  <div class="wrap">
+    <div class="mark-squiggle"><svg viewBox="0 0 44 18" width="44" height="18"><path d="M2 12c4-9 8-9 11-2s7 7 11-2 8-9 11-2s6 7 7 2" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <h2 class="art-title">Correção de nível banca. Repertório que aprova.</h2>
+    <div class="art-rule"></div>
+    <p class="art-sub">Você não recebe apenas uma nota. Entende onde errou, como melhorar e com o que argumentar da próxima vez.</p>
+    <div class="diff-layout">
+      <ul class="check-list">
+        <li><span class="check-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>Correção linha a linha, com anotações no próprio texto — não um comentário genérico ao final</li>
+        <li><span class="check-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>Critério de avaliação idêntico ao usado pelas bancas: conteúdo, estrutura e expressão</li>
+        <li><span class="check-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>Devolutiva em até 7 dias, com espelho de correção detalhado por critério</li>
+        <li><span class="check-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>Banco de repertório e argumentos organizados por tema, para reaproveitar na prova</li>
+      </ul>
+      <div class="mirror-card">
+        <div class="mirror-head">Espelho de correção</div>
+        <div class="mirror-row">
+          <div><div class="crit-name">Conteúdo</div><div class="crit-desc">Perspectiva, capacidade de análise e consistência dos argumentos</div></div>
+          <div class="crit-score">36<span style="font-size:.8rem;color:var(--slate);font-family:var(--sans);">/40</span></div>
+        </div>
+        <div class="mirror-row">
+          <div><div class="crit-name">Estrutura</div><div class="crit-desc">Respeito ao gênero, progressão textual e coesão</div></div>
+          <div class="crit-score">27<span style="font-size:.8rem;color:var(--slate);font-family:var(--sans);">/30</span></div>
+        </div>
+        <div class="mirror-row">
+          <div><div class="crit-name">Expressão</div><div class="crit-desc">Norma culta, adequação de linguagem e clareza</div></div>
+          <div class="crit-score">23<span style="font-size:.8rem;color:var(--slate);font-family:var(--sans);">/30</span></div>
+        </div>
+        <div class="mirror-total"><span>Nota final</span><span class="total-score">86</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="article textura-papel tom-b">
+  <div class="wrap">
+    <div class="mark-squiggle"><svg viewBox="0 0 44 18" width="44" height="18"><path d="M2 12c4-9 8-9 11-2s7 7 11-2 8-9 11-2s6 7 7 2" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <h2 class="art-title">Comece agora, sem custo</h2>
+    <div class="art-rule"></div>
+    <p class="art-sub">Não é um resumo nem um apanhado de dicas soltas — é o curso inteiro, com a mesma estrutura e o mesmo cuidado que você levaria para dentro da mentoria.</p>
+    <div class="bonus-panel">
+      <div>
+        <h3 style="font-family:var(--serif);font-size:1.5rem;margin:0 0 10px;font-weight:500;">Redação na Prática. O curso completo, gravado do zero.</h3>
+        <div class="price-row">
+          <span class="price-old">R$ 787,00</span>
+          <span class="price-new">por R$ 0,00</span>
+        </div>
+        <p style="color:#c6cadd;font-size:.92rem;line-height:1.6;max-width:44ch;margin:0 0 22px;">Toda a matrícula na mentoria libera este curso de graça, por tempo limitado, para você já começar a treinar hoje.</p>
+        <div class="bonus-feats">
+          <div class="bonus-feat"><div class="f-label">Aulas</div><div class="f-sub">100% gravadas</div></div>
+          <div class="bonus-feat"><div class="f-label">Material</div><div class="f-sub">de apoio em PDF</div></div>
+          <div class="bonus-feat"><div class="f-label">Acesso</div><div class="f-sub">imediato</div></div>
+        </div>
+      </div>
+      <div class="bonus-visual">
+        <div class="cover">REDAÇÃO NA PRÁTICA<br><span style="font-weight:400;font-size:.8rem;">material de apoio</span></div>
+        <ul>
+          <li>Estrutura dos três gêneros</li>
+          <li>Banco de repertório temático</li>
+          <li>Erros que mais reprovam</li>
+          <li>Modelos comentados</li>
+        </ul>
+      </div>
+
+      <!-- Mockup do curso (1500×760): trocar o src pela imagem real -->
+      <div class="bonus-mockup">
+        <img src="mockup-material-didatico.webp" alt="Redação na Prática — curso completo, material de apoio" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+        <div class="mockup-fallback" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 16l5-5 4 4 5-6 4 5"/></svg>
+          Mockup do curso (1500 × 760)
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="article textura-papel">
+  <div class="wrap">
+    <div class="mark-squiggle"><svg viewBox="0 0 44 18" width="44" height="18"><path d="M2 12c4-9 8-9 11-2s7 7 11-2 8-9 11-2s6 7 7 2" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div class="art-kicker">O que ninguém mais oferece</div>
+    <h2 class="art-title">O professor faz a redação <em style="font-style:italic;color:var(--red);">ao vivo, com você</em></h2>
+    <div class="art-rule"></div>
+    <p class="art-sub">Enquanto o mercado empilha aula gravada e correção padronizada em massa, aqui você vê o processo de escrita acontecer em tempo real — decisão por decisão, argumento por argumento, na tela, junto com o professor.</p>
+    <div class="live-layout">
+      <div>
+        <p style="color:var(--ink);font-size:1rem;line-height:1.7;">Não é feedback genérico nem checklist automático. É acompanhamento individual, no mesmo nível de atenção que só existe quando alguém está de fato ali com você — não depois, corrigindo o que já foi escrito, mas durante, enquanto a redação está sendo construída.</p>
+      </div>
+      <div class="video-mock" data-yt="-NWNqID60Xc" role="button" tabindex="0" aria-label="Assistir aula ao vivo com o professor">
+        <img class="face-thumb" src="https://img.youtube.com/vi/-NWNqID60Xc/hqdefault.jpg" alt="Aula ao vivo com o professor fazendo a redação junto com o aluno" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+        <div class="face" style="display:none;"></div>
+        <div class="play" aria-hidden="true">▶</div>
+        <div class="rec">AO VIVO</div>
+        <div class="bar"><span>Redação para concursos · turma atual</span><span>● 24 participantes</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="article textura-papel tom-b" id="planos">
+  <div class="wrap">
+    <div class="mark-squiggle"><svg viewBox="0 0 44 18" width="44" height="18"><path d="M2 12c4-9 8-9 11-2s7 7 11-2 8-9 11-2s6 7 7 2" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <h2 class="art-title">Planos e investimento</h2>
+    <div class="art-rule"></div>
+    <p class="art-sub">Correção individual com foco em gramática, estrutura e conteúdo.</p>
+    <div class="guarantee-row">
+      <div class="seal"><div class="seal-inner"><b>7 dias</b><span>DEVOLUTIVA<br>GARANTIDA</span></div></div>
+      <div class="guarantee-text"><b>Prazo de correção garantido em contrato:</b> se a devolutiva não chegar em até 7 dias, o próximo módulo é liberado sem custo adicional.</div>
+    </div>
+    <div class="plans-grid">
+      <div class="plan-card">
+        <div class="plan-dur">1 mês</div>
+        <div class="plan-price">R$ 387<span>/ pagamento único</span></div>
+        <ul class="plan-list">
+          <li>Teoria gravada</li>
+          <li>3 aulas ao vivo</li>
+          <li>3 propostas + 3 redações corrigidas</li>
+          <li>Gabarito comentado / modelo de redação</li>
+        </ul>
+        <a href="https://chk.eduzz.com/E05NXY779X" class="plan-btn">Escolher este plano</a>
+      </div>
+      <div class="plan-card featured">
+        <div class="plan-flag">Mais econômico</div>
+        <div class="plan-dur">2 meses</div>
+        <div class="plan-price">R$ 587<span>/ pagamento único</span></div>
+        <ul class="plan-list">
+          <li>Teoria gravada</li>
+          <li>6 aulas ao vivo</li>
+          <li>6 propostas + 6 redações corrigidas</li>
+          <li>Gabarito comentado / modelo de redação</li>
+          <li>Análise de recurso de redação (bônus)</li>
+        </ul>
+        <div class="plan-save">Economia de R$ 187 em relação a 2x o plano de 1 mês</div>
+        <a href="https://chk.eduzz.com/1W32ZQ3D92" class="plan-btn">Escolher este plano</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="article textura-papel">
+  <div class="wrap">
+    <div class="mark-squiggle"><svg viewBox="0 0 44 18" width="44" height="18"><path d="M2 12c4-9 8-9 11-2s7 7 11-2 8-9 11-2s6 7 7 2" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <h2 class="art-title">Prazos e turmas</h2>
+    <div class="art-rule"></div>
+    <div class="info-strip">
+      <div class="info-cell"><div class="k">FORMATO</div><div class="v">Curso on-line</div></div>
+      <div class="info-cell"><div class="k">LIBERAÇÃO DO CONTEÚDO</div><div class="v">Na matrícula</div></div>
+      <div class="info-cell"><div class="k">AULAS AO VIVO</div><div class="v">Sábados, 9h às 10h</div></div>
+    </div>
+    <div class="dates-box">
+      <h4>Datas das turmas</h4>
+      <ul class="plan-list" style="margin:0;">
+        <li>Turmas de 1 mês — dias 3, 10 e 17 de outubro</li>
+        <li>Turmas de 2 meses — dias 3, 10, 17, 24 e 31 de outubro e 7 de novembro</li>
+      </ul>
+      <p class="foot">O plano de 1 mês entra automaticamente na turma de outubro. O plano de 2 meses cobre os dois blocos, outubro e novembro.</p>
+    </div>
+  </div>
+</section>
+
+<section class="article textura-papel tom-b" id="professor">
+  <div class="wrap">
+    <div class="mark-squiggle"><svg viewBox="0 0 44 18" width="44" height="18"><path d="M2 12c4-9 8-9 11-2s7 7 11-2 8-9 11-2s6 7 7 2" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <h2 class="art-title">Quem corrige sua redação</h2>
+    <div class="art-rule"></div>
+    <div class="prof-card">
+      <div class="prof-seal">CONCURSOS<br>2026</div>
+      <div class="prof-photo">
+        <img src="ricardo_foto_site.webp" alt="Ricardo Pereira" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+        <span class="prof-photo-fallback" style="display:none;position:absolute;inset:0;align-items:center;justify-content:center;">RP</span>
+      </div>
+      <div>
+        <h3 class="prof-name">Ricardo Pereira</h3>
+        <div class="prof-role">PROFESSOR DE LÍNGUA PORTUGUESA E REDAÇÃO</div>
+        <p class="prof-bio">Professor de língua portuguesa e redação para concursos há mais de 15 anos. Já preparou centenas de alunos aprovados em concursos por todo o país. Além de professor, atua na elaboração e correção oficial de provas, o que dá visão direta de como as bancas avaliam uma redação.</p>
+        <div class="prof-tags">
+          <span>15+ anos de experiência</span>
+          <span>Elaborador e corretor oficial de provas</span>
+          <span>Centenas de aprovados em concursos</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="article dark textura-navy">
+  <div class="wrap">
+    <div class="mark-squiggle"><svg viewBox="0 0 44 18" width="44" height="18"><path d="M2 12c4-9 8-9 11-2s7 7 11-2 8-9 11-2s6 7 7 2" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <h2 class="art-title">Depoimentos</h2>
+    <div class="art-rule"></div>
+    <p class="art-sub">Quem já treinou com o professor, contando com as próprias palavras.</p>
+
+    <!-- Depoimentos em vídeo do YouTube — a thumbnail é buscada automaticamente do próprio vídeo.
+         Troque o texto "[Nome do Aluno] · [Resultado]" de cada legenda pelo nome e resultado reais. -->
+    <div class="testi-grid">
+      <div class="testi-card" data-yt="jk8_QH5-do8" role="button" tabindex="0" aria-label="Assistir depoimento em vídeo 1">
+        <img src="https://img.youtube.com/vi/jk8_QH5-do8/hqdefault.jpg" alt="Depoimento em vídeo de aluno(a) aprovado(a)" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+        <div class="thumb-fallback" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9l5 3-5 3z"/></svg>
+          Vídeo do depoimento
+        </div>
+        <div class="play" aria-hidden="true">▶</div>
+        <div class="meta"><div class="stars-mini">★★★★★</div><b>[Nome do Aluno]</b>[Resultado]</div>
+      </div>
+
+      <div class="testi-card" data-yt="E4AtRP3iehk" role="button" tabindex="0" aria-label="Assistir depoimento em vídeo 2">
+        <img src="https://img.youtube.com/vi/E4AtRP3iehk/hqdefault.jpg" alt="Depoimento em vídeo de aluno(a) aprovado(a)" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+        <div class="thumb-fallback" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9l5 3-5 3z"/></svg>
+          Vídeo do depoimento
+        </div>
+        <div class="play" aria-hidden="true">▶</div>
+        <div class="meta"><div class="stars-mini">★★★★★</div><b>[Nome do Aluno]</b>[Resultado]</div>
+      </div>
+
+      <div class="testi-card" data-yt="6sV0yvjhBWc" role="button" tabindex="0" aria-label="Assistir depoimento em vídeo 3">
+        <img src="https://img.youtube.com/vi/6sV0yvjhBWc/hqdefault.jpg" alt="Depoimento em vídeo de aluno(a) aprovado(a)" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+        <div class="thumb-fallback" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9l5 3-5 3z"/></svg>
+          Vídeo do depoimento
+        </div>
+        <div class="play" aria-hidden="true">▶</div>
+        <div class="meta"><div class="stars-mini">★★★★★</div><b>[Nome do Aluno]</b>[Resultado]</div>
+      </div>
+
+      <div class="testi-card" data-yt="vBwvU3-sW4Y" role="button" tabindex="0" aria-label="Assistir depoimento em vídeo 4">
+        <img src="https://img.youtube.com/vi/vBwvU3-sW4Y/hqdefault.jpg" alt="Depoimento em vídeo de aluno(a) aprovado(a)" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+        <div class="thumb-fallback" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9l5 3-5 3z"/></svg>
+          Vídeo do depoimento
+        </div>
+        <div class="play" aria-hidden="true">▶</div>
+        <div class="meta"><div class="stars-mini">★★★★★</div><b>[Nome do Aluno]</b>[Resultado]</div>
+      </div>
+    </div>
+
+    <div class="quote-banner" style="margin-top:34px;">
+      <span class="qmark">"</span>
+      <div class="stars">★★★★★</div>
+      <p>[Depoimento em destaque — substituir por um trecho real e forte de algum aluno aprovado, contando o antes e depois da redação.]</p>
+      <div class="qauthor">[Nome do Aluno] — [Cargo / concurso]</div>
+    </div>
+  </div>
+</section>
+
+<section class="article dark textura-navy" id="vagas" style="padding-top:0;border-bottom:none;">
+  <div class="wrap">
+    <div class="vagas-panel">
+      <div>
+        <div class="vagas-label">SENHA DE MATRÍCULA</div>
+        <div class="vagas-count" id="vagas-restantes" data-target="7">00<small>/ 30</small></div>
+      </div>
+      <div class="vagas-text">Turma única, vagas limitadas. Encerra ao atingir 30 matrículas — sem lista de espera depois disso.</div>
+    </div>
+  </div>
+</section>
+
+<section class="final-cta textura-papel">
+  <div class="wrap final-cta-conteudo">
+    <h2>Garanta sua vaga na turma <em style="font-style:italic;color:var(--red);">Redação na Prática</em></h2>
+    <p>Redação na Prática — mentoria completa, a partir de R$ 387.</p>
+    <div class="hero-ctas" style="justify-content:center;">
+      <a href="https://chk.eduzz.com/E05NXY779X" class="cta-btn">Começar — 1 mês (R$ 387)</a>
+      <a href="https://chk.eduzz.com/1W32ZQ3D92" class="cta-btn ghost">Começar — 2 meses (R$ 587)</a>
+    </div>
+  </div>
+</section>
+
+<section class="article textura-papel tom-b" id="faq">
+  <div class="wrap">
+    <div class="mark-squiggle"><svg viewBox="0 0 44 18" width="44" height="18"><path d="M2 12c4-9 8-9 11-2s7 7 11-2 8-9 11-2s6 7 7 2" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <h2 class="art-title">Dúvidas frequentes</h2>
+    <div class="art-rule"></div>
+    <div class="faq-list">
+      <details class="faq-item">
+        <summary>Preciso já saber escrever bem para começar?</summary>
+        <div class="faq-a">Não. A mentoria parte do zero da estrutura de cada gênero — teoria gravada, modelo comentado e prática guiada — e evolui junto com você a cada redação corrigida.</div>
+      </details>
+      <details class="faq-item">
+        <summary>Como funciona a correção?</summary>
+        <div class="faq-a">Individual, linha a linha, com o mesmo critério usado pelas bancas (conteúdo, estrutura e expressão). Você recebe um espelho de correção detalhado em até 7 dias.</div>
+      </details>
+      <details class="faq-item">
+        <summary>E se eu perder uma aula ao vivo?</summary>
+        <div class="faq-a">Todas as aulas ao vivo ficam gravadas e liberadas na plataforma, então você assiste no seu tempo sem perder nenhum conteúdo.</div>
+      </details>
+      <details class="faq-item">
+        <summary>Qual a diferença entre o plano de 1 mês e o de 2 meses?</summary>
+        <div class="faq-a">O plano de 2 meses cobre os dois blocos de turma, dobra a quantidade de aulas, propostas e redações corrigidas, e sai mais econômico do que fazer dois planos de 1 mês separados.</div>
+      </details>
+      <details class="faq-item">
+        <summary>O curso gratuito Redação na Prática é mesmo sem custo?</summary>
+        <div class="faq-a">É gratuito para quem se matricula na mentoria — o curso completo (avaliado em R$ 787,00) é liberado sem nenhum custo adicional assim que você se inscreve, por tempo limitado, para você já começar a treinar enquanto as aulas ao vivo não começam.</div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap footer-inner">
+    <div>Redação na Prática — Ricardo Pereira. Vagas limitadas, turma com data marcada.</div>
+    <div>&copy; 2026. Todos os direitos reservados.</div>
+  </div>
+</footer>
+
+<!-- Botão flutuante do WhatsApp -->
+<a class="wa-float" href="https://wa.me/5562993721149?text=Quero%20falar%20com%20o%20time" target="_blank" rel="noopener" aria-label="Falar com o time no WhatsApp" title="Falar com o time no WhatsApp">
+  <span class="wa-ping" aria-hidden="true"></span>
+  <svg viewBox="0 0 448 512" width="26" height="26" aria-hidden="true"><path fill="currentColor" d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/></svg>
+</a>
+
+<script>
+  // Header: sombra/fundo mais sólido ao rolar
+  var header = document.querySelector('header');
+  function atualizarHeader(){
+    if (window.scrollY > 12) header.classList.add('scrolled');
+    else header.classList.remove('scrolled');
+  }
+  atualizarHeader();
+  window.addEventListener('scroll', atualizarHeader, { passive: true });
+
+  // Vídeos: tocam embutidos na própria página (troca a thumbnail pelo player do YouTube ao clicar/Enter)
+  function tocarVideoNaPagina(el){
+    if (el.classList.contains('is-playing')) return;
+    var id = el.getAttribute('data-yt');
+    if (!id) return;
+    el.classList.add('is-playing');
+    el.removeAttribute('role');
+    el.removeAttribute('tabindex');
+    var iframe = document.createElement('iframe');
+    iframe.className = 'yt-iframe';
+    iframe.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0';
+    iframe.title = 'Vídeo';
+    iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+    iframe.allowFullscreen = true;
+    el.innerHTML = '';
+    el.appendChild(iframe);
+  }
+  document.querySelectorAll('[data-yt]').forEach(function(el){
+    el.addEventListener('click', function(){ tocarVideoNaPagina(el); });
+    el.addEventListener('keydown', function(e){
+      if (e.key === 'Enter' || e.key === ' '){
+        e.preventDefault();
+        tocarVideoNaPagina(el);
+      }
+    });
+  });
+
+  // Scroll reveal progressivo (se o navegador não suportar, o conteúdo permanece visível)
+  if ('IntersectionObserver' in window){
+    var alvosReveal = document.querySelectorAll(
+      'h2.art-title, .genre-card, .step-item, .mirror-card, .plan-card, .prof-card, ' +
+      '.faq-item, .testi-card, .stat-box, .essay-card, .bonus-panel, .video-mock, .info-strip, ' +
+      '.dates-box, .quote-banner, .vagas-panel, .final-cta-conteudo, .bonus-mockup'
+    );
+    alvosReveal.forEach(function(el){ el.classList.add('reveal'); });
+
+    var observador = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if (entry.isIntersecting){
+          entry.target.classList.add('in-view');
+          observador.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    alvosReveal.forEach(function(el){ observador.observe(el); });
+
+    // Contagem animada da senha de matrícula
+    var senhaEl = document.getElementById('vagas-restantes');
+    if (senhaEl){
+      var alvo = parseInt(senhaEl.getAttribute('data-target'), 10) || 0;
+      var sufixoEl = senhaEl.querySelector('small');
+      var sufixoHTML = sufixoEl ? sufixoEl.outerHTML : '';
+      var observadorSenha = new IntersectionObserver(function(entries){
+        entries.forEach(function(entry){
+          if (entry.isIntersecting){
+            var inicio = null, duracao = 1100;
+            function passo(timestamp){
+              if (!inicio) inicio = timestamp;
+              var progresso = Math.min((timestamp - inicio) / duracao, 1);
+              var valorAtual = Math.floor(progresso * alvo);
+              senhaEl.innerHTML = String(valorAtual).padStart(2, '0') + sufixoHTML;
+              if (progresso < 1) window.requestAnimationFrame(passo);
+              else senhaEl.innerHTML = String(alvo).padStart(2, '0') + sufixoHTML;
+            }
+            window.requestAnimationFrame(passo);
+            observadorSenha.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.5 });
+      observadorSenha.observe(senhaEl);
+    }
+
+    // Contagem animada dos números da faixa de estatísticas
+    document.querySelectorAll('.s-num').forEach(function(el){
+      var texto = el.textContent.trim();
+      var match = texto.match(/^(\d+)(.*)$/);
+      if (!match) return;
+      var alvoNum = parseInt(match[1], 10);
+      var sufixo = match[2];
+      el.textContent = '0' + sufixo;
+      var obs = new IntersectionObserver(function(entries){
+        entries.forEach(function(entry){
+          if (entry.isIntersecting){
+            var inicio = null, duracao = 1200;
+            function passo(ts){
+              if (!inicio) inicio = ts;
+              var p = Math.min((ts - inicio) / duracao, 1);
+              el.textContent = Math.floor(p * alvoNum) + sufixo;
+              if (p < 1) window.requestAnimationFrame(passo);
+              else el.textContent = alvoNum + sufixo;
+            }
+            window.requestAnimationFrame(passo);
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.4 });
+      obs.observe(el);
+    });
+  }
+</script>
+
+</body>
+</html>

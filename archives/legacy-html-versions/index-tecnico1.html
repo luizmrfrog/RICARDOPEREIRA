@@ -1,0 +1,1701 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mentoria de Redação TRT — Técnico</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+
+  /* ============ NOTA PARA O TI ============
+     Esta página é dedicada exclusivamente ao cargo de Técnico — não há mais
+     toggle/seletor de cargo (foi removido). Pontos de atenção:
+     1. Os botões de checkout já apontam para os links reais da Eduzz:
+        - Plano 1 mês: https://chk.eduzz.com/8017VPBK07
+        - Plano 2 meses: https://chk.eduzz.com/VWGN3A6R07
+        Eles aparecem em 3 lugares: nos cards de plano (Art. 4º), e nos dois
+        botões do CTA final, no rodapé da página.
+     2. O contador de vagas (id="vagas-restantes") está fixo em "7/30" — precisa
+        ser alimentado dinamicamente pelo número real de matrículas confirmadas.
+     3. Menu flutuante (.nav-flutuante): logo em src="logoricardo.webp". O CTA
+        do menu ("Garantir minha vaga") apenas rola até a seção de planos
+        (#planos) — se preferir que vá direto ao checkout, troque o
+        href="#planos" por um dos links de checkout acima.
+     4. Botão flutuante do WhatsApp (.wa-flutuante): troque o número
+        "5562993721149" pelo número real do time e ajuste a mensagem
+        pré-preenchida ("Quero falar com o time") se necessário.
+     5. Seção "Comece agora, sem custo" (Art. 3º): entrega o curso gravado
+        gratuito. O botão "Quero o curso gratuito" está apontando para o
+        WhatsApp (mesmo número do botão flutuante) com uma mensagem
+        pré-preenchida — troque o número/mensagem, ou substitua por outro
+        canal de entrega (ex.: um formulário de e-mail), se preferir.
+     6. Há um pequeno JavaScript inline (fundo do menu ao rolar + animação de
+        entrada dos blocos via IntersectionObserver). Não depende de bibliotecas
+        externas; se o JS falhar/for bloqueado, o conteúdo permanece visível
+        normalmente.
+
+     Conteúdo de exemplo que precisa ser substituído antes de publicar:
+     7. Hero (primeira dobra): foto do professor em destaque, full-bleed —
+        já configurada em src="ricardo_foto_header.webp" (1322×985). Enquanto
+        o arquivo não existir no servidor, um placeholder discreto aparece
+        automaticamente no lugar. O fundo do hero é 100% gerado em CSS
+        (gradientes + textura), sem depender de nenhuma imagem externa.
+     8. Seção "Nosso diferencial" (Art. 2º): mockup em
+        src="mockup.webp" (1118×581) — troque pela imagem real
+        (print ou mockup da correção/plataforma). Enquanto o arquivo não
+        existir, um placeholder discreto aparece automaticamente no lugar.
+     9. Seção "Comece agora, sem custo" (Art. 3º): mockup em
+        src="mockup-material-didatico.webp" (1500×760) — troque pela imagem
+        real do material didático/curso gravado. Mesmo comportamento de
+        placeholder automático enquanto o arquivo não existir.
+     10. Seção "Quem corrige sua redação" (Art. 6º): foto e bio do professor
+        já preenchidas (src="ricardo_foto_site.webp").
+     11. Seção "Depoimentos" (Art. 7º): 4 cards de depoimento em vídeo do
+        YouTube — já configurados com os vídeos reais (a thumbnail de cada
+        um é buscada automaticamente do próprio YouTube). Falta só trocar
+        o texto "[Nome do Aluno] · [Resultado]" de cada legenda pelo nome
+        e resultado reais de cada aluno(a).
+     ========================================== */
+
+  :root{
+    --ink: #ffffff;
+    --ink-2: #eef2f9;
+    --ink-3: #d7e1f0;
+    --paper: #f3f6fb;
+    --paper-2: #e7edf7;
+    --paper-line: #c9d6ec;
+    --gold: #e0691a;
+    --gold-light: #f08a3c;
+    --brick: #c81d25;
+    --text-light: #1d3e7c;
+    --text-muted: #5c6b85;
+    --text-ink: #1e2a3f;
+    --text-ink-muted: #5c6b85;
+    --display: 'Fraunces', serif;
+    --body: 'IBM Plex Sans', sans-serif;
+    --mono: 'IBM Plex Mono', monospace;
+  }
+  .marca-trt{ color: var(--brick); font-weight: 600; }
+
+  *{ box-sizing: border-box; }
+  html{ scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior: auto; }
+    *{ transition: none !important; animation: none !important; }
+  }
+
+  body{
+    margin:0;
+    background: var(--paper);
+    color: var(--text-ink);
+    font-family: var(--body);
+    line-height: 1.55;
+    overflow-x: hidden;
+  }
+
+  /* ---------- faixa oficial (ticker animado) ---------- */
+  .faixa-oficial{
+    background: var(--brick);
+    color: #ffffff;
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    padding: 9px 0;
+    overflow: hidden;
+    white-space: nowrap;
+    position: relative;
+  }
+  .faixa-oficial .faixa-trilho{
+    display: inline-flex;
+    animation: faixa-marquee 26s linear infinite;
+  }
+  .faixa-oficial span{ margin: 0 18px; }
+  @media (prefers-reduced-motion: reduce){
+    .faixa-oficial .faixa-trilho{ animation: none; }
+  }
+  @keyframes faixa-marquee{
+    from{ transform: translateX(0); }
+    to{ transform: translateX(-50%); }
+  }
+
+  a{ color: inherit; }
+
+  .wrap{
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* ============================================================
+     HERO — foto do professor em corpo inteiro, full-bleed, integrada
+     ao fundo escuro (sem moldura/caixa), texto à esquerda. Referência:
+     páginas de lançamento de alto desempenho (ex.: Leandro Aguiari).
+     ============================================================ */
+  header.hero{
+    padding: 0;
+    text-align: left;
+    position: relative;
+    overflow: hidden;
+    color: #fff;
+    isolation: isolate;
+  }
+  @media (min-width: 900px){
+    header.hero{
+      min-height: 760px;
+      display: flex;
+      align-items: center;
+    }
+  }
+  .hero-bg{
+    position: absolute;
+    inset: -6% -2%;
+    z-index: -2;
+    background:
+      radial-gradient(ellipse 900px 560px at 8% -12%, rgba(224,105,26,0.18), transparent 60%),
+      radial-gradient(ellipse 720px 520px at 102% 105%, rgba(29,62,124,0.40), transparent 60%),
+      radial-gradient(ellipse 600px 420px at -5% 100%, rgba(200,29,37,0.14), transparent 55%),
+      linear-gradient(160deg, #0a1120 0%, #0e1c34 52%, #0a1120 100%);
+    will-change: transform;
+  }
+  .hero-bg::after{
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: repeating-linear-gradient(0deg, rgba(255,255,255,0.035) 0 1px, transparent 1px 46px), repeating-linear-gradient(90deg, rgba(255,255,255,0.035) 0 1px, transparent 1px 46px);
+    mix-blend-mode: overlay;
+  }
+  .hero-orb{
+    position: absolute;
+    z-index: -1;
+    border-radius: 50%;
+    filter: blur(60px);
+    pointer-events: none;
+  }
+  .hero-orb-1{
+    width: 420px; height: 420px;
+    top: -140px; left: -120px;
+    background: radial-gradient(circle, rgba(224,105,26,0.32), transparent 70%);
+    animation: orbitar-1 16s ease-in-out infinite;
+  }
+  .hero-orb-2{
+    width: 340px; height: 340px;
+    bottom: -160px; left: 10%;
+    background: radial-gradient(circle, rgba(200,29,37,0.22), transparent 70%);
+    animation: orbitar-2 20s ease-in-out infinite;
+  }
+  @keyframes orbitar-1{
+    0%, 100%{ transform: translate(0,0); }
+    50%{ transform: translate(-30px, 40px); }
+  }
+  @keyframes orbitar-2{
+    0%, 100%{ transform: translate(0,0); }
+    50%{ transform: translate(26px, -34px); }
+  }
+  @media (prefers-reduced-motion: reduce){
+    .hero-orb-1, .hero-orb-2{ animation: none; }
+  }
+
+  @keyframes selo-respirar{
+    0%, 100%{ transform: rotate(0deg) scale(1); }
+    50%{ transform: rotate(2.5deg) scale(1.03); }
+  }
+
+  /* Entrada suave dos elementos do hero ao carregar a página */
+  @keyframes entrada-hero{
+    from{ opacity: 0; transform: translateY(16px); }
+    to{ opacity: 1; transform: translateY(0); }
+  }
+  .anim-entrada{
+    opacity: 0;
+    animation: entrada-hero 0.8s cubic-bezier(.2,.7,.3,1) forwards;
+  }
+  @media (prefers-reduced-motion: reduce){
+    .anim-entrada{ animation: none; opacity: 1; }
+  }
+
+  /* Foto do professor — corpo inteiro / retrato grande, full-bleed, sem moldura,
+     dissolvendo no fundo escuro através de um degradê (não é uma "foto de crachá").
+     No mobile a altura é bem mais compacta para não dominar a primeira dobra. */
+  .hero-foto-bg{
+    position: relative;
+    z-index: 0;
+    width: 100%;
+    height: clamp(190px, 54vw, 260px);
+    margin-bottom: -34px;
+  }
+  @media (min-width: 900px){
+    .hero-foto-bg{
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 54%;
+      height: 100%;
+      margin-bottom: 0;
+    }
+  }
+  .hero-foto-bg img,
+  .hero-foto-placeholder{
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 15%;
+    display: block;
+  }
+  /* Enquanto a foto real não é adicionada, este placeholder fica visível automaticamente (ver onerror da <img>) */
+  .hero-foto-placeholder{
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-align: center;
+    color: rgba(255,255,255,0.55);
+    background: linear-gradient(160deg, #16233d, #0c1526);
+  }
+  .hero-foto-placeholder svg{ width: 44px; height: 44px; opacity: 0.55; }
+  .hero-foto-fade{
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(180deg, transparent 0%, rgba(9,15,28,0.7) 58%, #0a1120 98%);
+  }
+  @media (min-width: 900px){
+    .hero-foto-fade{
+      background: linear-gradient(90deg, #0a1120 0%, #0a1120 8%, rgba(10,17,32,0.92) 24%, rgba(10,17,32,0.45) 46%, transparent 66%);
+    }
+  }
+
+  header.hero .wrap{
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    padding-top: 8px;
+    padding-bottom: 48px;
+  }
+  @media (min-width: 900px){
+    header.hero .wrap{ padding-top: 0; padding-bottom: 0; }
+  }
+
+  .hero-texto{
+    max-width: 560px;
+  }
+  @media (min-width: 900px){
+    .hero-texto{ max-width: 500px; }
+  }
+
+  .eyebrow{ margin-bottom: 18px; }
+  .eyebrow-pill{
+    display: inline-flex;
+    align-items: center;
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(12px) saturate(150%);
+    -webkit-backdrop-filter: blur(12px) saturate(150%);
+    border: 1px solid rgba(255,255,255,0.18);
+    border-radius: 999px;
+    padding: 7px 16px;
+  }
+  h1{
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: clamp(32px, 4.6vw, 48px);
+    line-height: 1.14;
+    margin: 0 0 14px;
+    color: #ffffff;
+  }
+  .hero-tagline{
+    font-family: var(--mono);
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    color: var(--gold-light);
+    margin: 0 0 16px;
+  }
+  .hero p.lead{
+    font-size: 17px;
+    color: rgba(238,242,249,0.82);
+    max-width: 480px;
+    margin: 0;
+  }
+
+  .destaques{ position: relative; z-index: 1; }
+
+  /* ---------- artigos (seções) — tons claros/escuros alternados ---------- */
+  .artigo{
+    padding: 64px 0;
+    position: relative;
+  }
+  .secao-clara-a{
+    background-color: var(--paper);
+    background-image:
+      radial-gradient(ellipse 700px 360px at 12% 0%, rgba(29,62,124,0.05), transparent 60%),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");
+    border-top: 1px solid var(--paper-line);
+  }
+  .secao-clara-b{
+    background-color: var(--paper-2);
+    background-image:
+      radial-gradient(ellipse 700px 360px at 88% 100%, rgba(224,105,26,0.06), transparent 60%),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.055'/%3E%3C/svg%3E");
+    border-top: 1px solid var(--paper-line);
+  }
+  .secao-escura{
+    --text-light: #f3f6fb;
+    --text-muted: #a9b7d4;
+    --text-ink: #eef2f9;
+    --text-ink-muted: #b6c2da;
+    --paper: #15213a;
+    --paper-2: #101a30;
+    --paper-line: rgba(255,255,255,0.14);
+    --ink-2: #16233d;
+    --ink-3: rgba(255,255,255,0.14);
+    --brick: #ff5b5f;
+    background-color: #0c1526;
+    background-image:
+      radial-gradient(ellipse 900px 480px at 50% 0%, rgba(224,105,26,0.10), transparent 60%),
+      radial-gradient(ellipse 700px 420px at 100% 100%, rgba(29,62,124,0.22), transparent 60%),
+      repeating-linear-gradient(0deg, rgba(255,255,255,0.03) 0 1px, transparent 1px 46px),
+      repeating-linear-gradient(90deg, rgba(255,255,255,0.03) 0 1px, transparent 1px 46px);
+    color: var(--text-ink);
+    border-top: 1px solid rgba(255,255,255,0.08);
+  }
+  .artigo-num{
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--gold-light);
+    letter-spacing: 0.08em;
+    margin-bottom: 10px;
+  }
+  .artigo h2{
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: clamp(24px, 3.4vw, 30px);
+    margin: 0 0 24px;
+    color: var(--text-light);
+    display: inline-block;
+    position: relative;
+  }
+  .artigo h2::after{
+    content: "";
+    position: absolute;
+    left: 0; bottom: -8px;
+    height: 2px;
+    width: 0;
+    background: var(--gold);
+    transition: width 1s cubic-bezier(.2,.7,.3,1);
+  }
+  .artigo h2.in-view::after{ width: 64px; }
+
+  .artigo-subtitulo{
+    margin: -12px 0 28px;
+    font-size: 16.5px;
+    color: var(--text-ink-muted);
+    max-width: 560px;
+  }
+
+  .tagline-diferencial{
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: clamp(21px, 2.8vw, 27px);
+    color: var(--text-light);
+    margin: -10px 0 14px;
+    line-height: 1.32;
+    max-width: 620px;
+  }
+  .realce-gold{ color: var(--gold); }
+  .secao-escura .realce-gold{ color: var(--gold-light); }
+
+  .mockup-frame{
+    position: relative;
+    margin-top: 32px;
+    border-radius: 18px;
+    overflow: hidden;
+    background-color: rgba(255,255,255,0.5);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");
+    backdrop-filter: blur(18px) saturate(150%);
+    -webkit-backdrop-filter: blur(18px) saturate(150%);
+    border: 1px solid rgba(255,255,255,0.65);
+    box-shadow: 0 34px 64px -26px rgba(29,62,124,0.32);
+  }
+  .secao-escura .mockup-frame{
+    background-color: rgba(255,255,255,0.06);
+    border-color: rgba(255,255,255,0.14);
+    box-shadow: 0 34px 64px -26px rgba(0,0,0,0.55);
+  }
+  .mockup-frame img{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  /* Enquanto o mockup real não é adicionado, este placeholder fica visível automaticamente */
+  .mockup-placeholder{
+    display: none;
+    position: absolute;
+    inset: 0;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-align: center;
+    color: var(--text-muted);
+  }
+  .mockup-placeholder svg{ width: 42px; height: 42px; opacity: 0.5; }
+
+  /* ---------- cartão de dossiê (paper) ---------- */
+  .dossie{
+    background-color: rgba(255,255,255,0.55);
+    background-image:
+      radial-gradient(rgba(30,42,63,0.04) 1px, transparent 1px),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");
+    background-size: 12px 12px, 180px 180px;
+    backdrop-filter: blur(18px) saturate(150%);
+    -webkit-backdrop-filter: blur(18px) saturate(150%);
+    color: var(--text-ink);
+    padding: 28px 30px;
+    position: relative;
+    border: 1px solid rgba(255,255,255,0.65);
+    box-shadow: 0 20px 40px -22px rgba(29,62,124,0.28);
+  }
+  .secao-escura .dossie{
+    background-color: rgba(255,255,255,0.05);
+    border-color: rgba(255,255,255,0.14);
+    box-shadow: 0 20px 40px -22px rgba(0,0,0,0.5);
+  }
+  .dossie::before{
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 6px;
+    background: repeating-linear-gradient(90deg, var(--paper-line) 0 14px, transparent 14px 20px);
+  }
+  .dossie.destaque{
+    border-color: rgba(224,105,26,0.5);
+    box-shadow: 0 26px 50px -22px rgba(224,105,26,0.4);
+  }
+  .dossie.destaque::before{
+    background: linear-gradient(90deg, var(--brick), var(--gold) 55%, var(--gold-light));
+    height: 5px;
+  }
+  .dossie h3{
+    font-family: var(--display);
+    font-size: 19px;
+    margin: 0 0 10px;
+    color: var(--text-light);
+  }
+  .dossie p{
+    margin: 0;
+    color: var(--text-ink-muted);
+    font-size: 15.5px;
+  }
+  .sash{
+    position: absolute;
+    top: 22px;
+    right: -54px;
+    width: 220px;
+    transform: rotate(45deg);
+    background: var(--brick);
+    color: #fff;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-align: center;
+    padding: 5px 0;
+    z-index: 2;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+  }
+
+  .destaques{
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    max-width: 460px;
+    margin: 30px 0 0;
+    position: relative;
+    z-index: 1;
+  }
+  @media (max-width: 700px){
+    .destaques{ grid-template-columns: 1fr 1fr 1fr; max-width: 100%; }
+  }
+  @media (max-width: 480px){
+    .destaques{ grid-template-columns: 1fr; }
+  }
+  .destaque-chip{
+    font-family: var(--mono);
+    font-size: 12.5px;
+    text-align: center;
+    padding: 12px 10px;
+    border: 1px solid rgba(255,255,255,0.22);
+    background: rgba(255,255,255,0.09);
+    backdrop-filter: blur(14px) saturate(140%);
+    -webkit-backdrop-filter: blur(14px) saturate(140%);
+  }
+  .destaque-chip b{
+    display: block;
+    font-family: var(--display);
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 2px;
+  }
+  .destaque-chip.azul b{ color: #dbe6fa; }
+  .destaque-chip.laranja b{ color: var(--gold-light); }
+  .destaque-chip.vermelho b{ color: #ff8087; }
+
+  .tag-trt{
+    display: inline-block;
+    background: var(--brick);
+    color: #fff;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    padding: 2px 8px;
+    margin-left: 10px;
+    vertical-align: middle;
+    transform: translateY(-2px);
+  }
+
+  .dossie ul{ margin: 14px 0 0; font-size: 15px; }
+  .dossie ul li{ margin-bottom: 6px; }
+
+  .dossie ul, .plano ul{ list-style: none; padding-left: 0; }
+  .dossie ul li, .plano ul li{ position: relative; padding-left: 22px; }
+  .dossie ul li::before{
+    content: "✓";
+    position: absolute;
+    left: 0;
+    color: var(--gold);
+    font-weight: 700;
+  }
+  .plano ul li::before{
+    content: "✓";
+    position: absolute;
+    left: 0;
+    color: var(--text-light);
+    font-weight: 700;
+  }
+
+  /* ---------- quem sou eu (layout base; ver bloco "IDENTIDADE FUNCIONAL" mais abaixo para o badge completo) ---------- */
+  .perfil-info h3{
+    font-family: var(--display);
+    font-size: 21px;
+    margin: 0 0 4px;
+    color: var(--text-light);
+  }
+  .perfil-cargo{
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 10px;
+  }
+  .perfil-info p{
+    margin: 0;
+    font-size: 15.5px;
+    color: var(--text-ink-muted);
+  }
+  .perfil-credenciais{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 14px;
+  }
+  .perfil-credenciais li{
+    list-style: none;
+    font-family: var(--mono);
+    font-size: 11.5px;
+    color: var(--text-light);
+    border: 1px solid var(--ink-3);
+    background: rgba(255,255,255,0.7);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    padding: 5px 10px;
+  }
+
+  /* ---------- depoimentos ---------- */
+  .depoimentos-grid{
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-top: 24px;
+  }
+  @media (max-width: 760px){
+    .depoimentos-grid{ grid-template-columns: 1fr; }
+  }
+  .depoimento{
+    background-color: rgba(255,255,255,0.55);
+    backdrop-filter: blur(18px) saturate(150%);
+    -webkit-backdrop-filter: blur(18px) saturate(150%);
+    border: 1px solid rgba(255,255,255,0.65);
+    border-top: 3px solid var(--gold);
+    padding: 22px 22px 20px;
+    box-shadow: 0 20px 40px -22px rgba(29,62,124,0.28);
+    display: flex;
+    flex-direction: column;
+  }
+  .secao-escura .depoimento{
+    background-color: rgba(255,255,255,0.05);
+    border-color: rgba(255,255,255,0.14);
+    border-top-color: var(--gold);
+  }
+  .depoimento .estrelas{
+    color: var(--gold);
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+    font-size: 14px;
+  }
+  .depoimento p{
+    margin: 0 0 16px;
+    font-size: 14.5px;
+    color: var(--text-ink-muted);
+    flex: 1;
+  }
+  .depoimento .autor{
+    font-family: var(--mono);
+    font-size: 12.5px;
+    color: var(--text-light);
+    border-top: 1px solid var(--paper-line);
+    padding-top: 10px;
+  }
+  .depoimento .autor span{
+    display: block;
+    color: var(--text-ink-muted);
+    font-size: 11.5px;
+    margin-top: 2px;
+  }
+
+  /* ---------- depoimentos em vídeo (thumbnail do YouTube + botão de play) ---------- */
+  .depoimentos-video-grid{
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-top: 24px;
+  }
+  @media (max-width: 900px){
+    .depoimentos-video-grid{ grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 480px){
+    .depoimentos-video-grid{ grid-template-columns: 1fr; }
+  }
+  .depoimento-video{
+    position: relative;
+    display: block;
+    aspect-ratio: 16 / 9;
+    border-radius: 14px;
+    overflow: hidden;
+    background-color: rgba(255,255,255,0.5);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");
+    border: 1px solid rgba(255,255,255,0.65);
+    box-shadow: 0 20px 40px -22px rgba(29,62,124,0.28);
+    text-decoration: none;
+  }
+  .secao-escura .depoimento-video{
+    background-color: rgba(255,255,255,0.05);
+    border-color: rgba(255,255,255,0.14);
+    box-shadow: 0 20px 40px -22px rgba(0,0,0,0.5);
+  }
+  .depoimento-video img{
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  /* Fallback exibido via onerror enquanto o vídeo/thumbnail real não está configurado */
+  .depoimento-video .thumb-fallback{
+    display: none;
+    position: absolute;
+    inset: 0;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-family: var(--mono);
+    font-size: 10.5px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    text-align: center;
+    color: var(--text-muted);
+    padding: 10px;
+  }
+  .depoimento-video .thumb-fallback svg{ width: 26px; height: 26px; opacity: 0.5; }
+  .depoimento-video .play-camada{
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(180deg, rgba(10,17,32,0.05) 40%, rgba(10,17,32,0.55) 100%);
+  }
+  .play-botao{
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.94);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 12px 26px rgba(0,0,0,0.4);
+    transition: transform 0.22s ease, background 0.22s ease;
+  }
+  .depoimento-video:hover .play-botao{
+    transform: scale(1.1);
+    background: #ffffff;
+  }
+  .play-botao svg{
+    width: 20px;
+    height: 20px;
+    color: var(--brick);
+    margin-left: 3px;
+  }
+  .depoimento-video .legenda{
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    padding: 9px 12px;
+    background: linear-gradient(0deg, rgba(6,11,22,0.85), transparent);
+    color: #fff;
+    font-family: var(--mono);
+    font-size: 10.5px;
+    letter-spacing: 0.03em;
+  }
+  .planos{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    margin-top: 24px;
+  }
+  @media (max-width: 620px){
+    .planos{ grid-template-columns: 1fr; }
+  }
+  .plano{
+    background: rgba(255,255,255,0.55);
+    backdrop-filter: blur(18px) saturate(150%);
+    -webkit-backdrop-filter: blur(18px) saturate(150%);
+    border: 1px solid rgba(255,255,255,0.65);
+    border-top: 4px solid var(--ink-3);
+    padding: 24px;
+    position: relative;
+    box-shadow: 0 20px 40px -24px rgba(29,62,124,0.25);
+  }
+  .plano.destaque-plano{ border-top-color: var(--gold); }
+  .badge-economia{
+    position: absolute;
+    top: -12px;
+    right: 16px;
+    background: var(--gold);
+    color: #fff;
+    font-family: var(--mono);
+    font-size: 10.5px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+  }
+  .plano .duracao{
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+  .plano .preco{
+    font-family: var(--display);
+    font-size: 34px;
+    color: var(--gold-light);
+    margin: 8px 0 14px;
+  }
+  .plano .preco span{
+    font-family: var(--mono);
+    font-size: 14px;
+    color: var(--text-muted);
+  }
+  .plano ul{
+    list-style: none;
+    padding: 0;
+    margin: 0 0 14px;
+    font-size: 14.5px;
+    color: var(--text-muted);
+  }
+  .plano li{
+    padding: 6px 0;
+    border-top: 1px solid var(--ink-3);
+  }
+  .plano li:first-child{ border-top: none; }
+  .plano .economia{
+    font-family: var(--mono);
+    font-size: 12.5px;
+    color: var(--gold-light);
+  }
+
+  /* ---------- confiança ---------- */
+  .grid-confianca{
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-top: 24px;
+  }
+  @media (max-width: 700px){
+    .grid-confianca{ grid-template-columns: 1fr; }
+  }
+  .item-confianca{
+    border-left: 2px solid var(--gold);
+    padding: 4px 0 4px 16px;
+  }
+  .item-confianca .rotulo{
+    font-family: var(--mono);
+    font-size: 11.5px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 4px;
+  }
+  .item-confianca .valor{
+    font-size: 15.5px;
+    color: var(--text-light);
+  }
+
+  /* ---------- ficha de protocolo (elemento assinatura) ---------- */
+  .protocolo{
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    background-color: rgba(255,255,255,0.06);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");
+    backdrop-filter: blur(18px) saturate(150%);
+    -webkit-backdrop-filter: blur(18px) saturate(150%);
+    color: var(--text-ink);
+    padding: 22px 28px;
+    margin-top: 24px;
+    position: relative;
+    border: 1px dashed rgba(255,255,255,0.22);
+    box-shadow: 0 20px 44px -22px rgba(0,0,0,0.55);
+  }
+  .protocolo::before, .protocolo::after{
+    content: "";
+    position: absolute;
+    width: 18px; height: 18px;
+    background: #0c1526;
+    border-radius: 50%;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+  .protocolo::before{ left: -9px; }
+  .protocolo::after{ right: -9px; }
+  .protocolo .senha-rotulo{
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-ink-muted);
+  }
+  .protocolo .senha-numero{
+    font-family: var(--display);
+    font-size: 40px;
+    line-height: 1;
+    color: var(--brick);
+  }
+  .protocolo .senha-numero span{
+    font-family: var(--mono);
+    font-size: 18px;
+    color: var(--text-ink-muted);
+  }
+  .protocolo .senha-nota{
+    font-size: 14px;
+    color: var(--text-ink-muted);
+    max-width: 320px;
+  }
+
+  /* ---------- CTA ---------- */
+  .cta-final{
+    text-align: center;
+    padding: 72px 0 88px;
+    position: relative;
+  }
+  .cta-final::before{
+    content: "";
+    position: absolute;
+    left: 50%; top: 30%;
+    width: 560px; height: 340px;
+    transform: translate(-50%, -50%);
+    background: radial-gradient(ellipse, rgba(224,105,26,0.22), transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+    animation: glow-respirar 6s ease-in-out infinite;
+  }
+  @keyframes glow-respirar{
+    0%, 100%{ opacity: 0.7; transform: translate(-50%, -50%) scale(1); }
+    50%{ opacity: 1; transform: translate(-50%, -50%) scale(1.12); }
+  }
+  @media (prefers-reduced-motion: reduce){ .cta-final::before{ animation: none; } }
+  .cta-final .wrap{ position: relative; z-index: 1; }
+  .cta-final h2{
+    font-family: var(--display);
+    font-size: clamp(26px, 4vw, 36px);
+    margin: 0 0 12px;
+  }
+  .cta-final p{
+    color: var(--text-muted);
+    margin: 0 0 28px;
+  }
+  .botao{
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 14px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-decoration: none;
+    background: var(--gold);
+    color: var(--ink);
+    padding: 16px 36px;
+    border: 1px solid var(--gold);
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+  .botao:hover{ background: transparent; color: var(--gold-light); }
+  .botao:focus-visible{ outline: 2px solid var(--gold-light); outline-offset: 3px; }
+
+  footer{
+    text-align: center;
+    padding: 28px 0 40px;
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+
+  /* ========================================================
+     MENU FLUTUANTE (fixo, acompanha o scroll)
+     ======================================================== */
+  body{ padding-top: 68px; }
+
+  .nav-flutuante{
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    height: 68px;
+    display: flex;
+    align-items: center;
+    background: rgba(243,246,251,0.86);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--paper-line);
+    transition: box-shadow .25s ease, border-color .25s ease, background .25s ease;
+  }
+  .nav-flutuante.scrolled{
+    background: rgba(255,255,255,0.94);
+    box-shadow: 0 8px 24px -12px rgba(29,62,124,0.28);
+    border-bottom-color: rgba(200,29,37,0.25);
+  }
+  .nav-flutuante-inner{
+    width: 100%;
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  /* Logomarca — substituir o src pelo PNG real (fundo transparente) */
+  .nav-logo{
+    height: 48px;
+    width: auto;
+    display: block;
+    object-fit: contain;
+  }
+  .nav-cta{
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--mono);
+    font-size: 12.5px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-decoration: none;
+    background: var(--gold);
+    color: var(--ink);
+    padding: 11px 20px;
+    border: 1px solid var(--gold);
+    white-space: nowrap;
+    transition: background .15s ease, color .15s ease, transform .15s ease;
+  }
+  .nav-cta:hover{ background: transparent; color: var(--gold); transform: translateY(-1px); }
+  .nav-cta:focus-visible{ outline: 2px solid var(--gold-light); outline-offset: 3px; }
+  @media (max-width: 480px){
+    .nav-cta{ padding: 10px 14px; font-size: 11.5px; }
+  }
+
+  /* offset de âncora para o menu fixo não cobrir os títulos ao navegar */
+  section[id], .cta-final[id]{ scroll-margin-top: 84px; }
+
+  /* ========================================================
+     BOTÃO FLUTUANTE DE WHATSAPP
+     ======================================================== */
+  .wa-flutuante{
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 100;
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    background: #25D366;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 12px 28px -8px rgba(37,211,102,0.55);
+    transition: transform .2s ease, box-shadow .2s ease;
+    animation: wa-pulso 2.6s ease-out infinite;
+  }
+  .wa-flutuante:hover{ transform: scale(1.08); box-shadow: 0 16px 34px -6px rgba(37,211,102,0.6); }
+  .wa-flutuante svg{ width: 27px; height: 27px; fill: #fff; }
+  @keyframes wa-pulso{
+    0%{ box-shadow: 0 0 0 0 rgba(37,211,102,0.45); }
+    70%{ box-shadow: 0 0 0 14px rgba(37,211,102,0); }
+    100%{ box-shadow: 0 0 0 0 rgba(37,211,102,0); }
+  }
+  @media (prefers-reduced-motion: reduce){
+    .wa-flutuante{ animation: none; }
+  }
+  .wa-ping{
+    position: absolute;
+    top: -3px;
+    right: -3px;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: #22e06b;
+    border: 2.5px solid #fff;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.25);
+    animation: wa-piscar 1.5s ease-in-out infinite;
+  }
+  @keyframes wa-piscar{
+    0%, 100%{ opacity: 1; transform: scale(1); }
+    50%{ opacity: 0.35; transform: scale(0.72); }
+  }
+  @media (prefers-reduced-motion: reduce){
+    .wa-ping{ animation: none; }
+  }
+
+  /* ========================================================
+     BARRA FIXA DE COMPRA (mobile)
+     ======================================================== */
+  .barra-mobile{
+    display: none;
+    position: fixed;
+    left: 0; right: 0; bottom: 0;
+    z-index: 99;
+    background: rgba(255,255,255,0.96);
+    backdrop-filter: blur(10px);
+    border-top: 1px solid var(--paper-line);
+    padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+    box-shadow: 0 -10px 24px -14px rgba(29,62,124,0.3);
+  }
+  .barra-mobile a{
+    display: block;
+    text-align: center;
+    font-family: var(--mono);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-decoration: none;
+    background: var(--gold);
+    color: var(--ink);
+    padding: 14px 10px;
+    border: 1px solid var(--gold);
+  }
+  @media (max-width: 700px){
+    .barra-mobile{ display: block; }
+    body{ padding-bottom: 66px; }
+  }
+
+  /* ========================================================
+     IDENTIDADE FUNCIONAL — badge do professor (foto + credenciais)
+     ======================================================== */
+  .perfil{
+    display: grid;
+    grid-template-columns: 168px 1fr;
+    gap: 0;
+    background: rgba(255,255,255,0.5);
+    background-image:
+      radial-gradient(rgba(30,42,63,0.04) 1px, transparent 1px),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");
+    background-size: 12px 12px, 180px 180px;
+    backdrop-filter: blur(18px) saturate(150%);
+    -webkit-backdrop-filter: blur(18px) saturate(150%);
+    border: 1px solid rgba(255,255,255,0.65);
+    box-shadow: 0 24px 48px -24px rgba(29,62,124,0.32);
+    align-items: stretch;
+    flex-wrap: wrap;
+    position: relative;
+  }
+  .perfil::before{
+    content: "";
+    position: absolute;
+    top: 0; bottom: 0; left: 168px;
+    width: 0;
+    border-left: 2px dashed var(--paper-line);
+  }
+  .perfil-foto{
+    position: relative;
+    padding: 22px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+  }
+  .avatar-placeholder{
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    height: auto;
+    border-radius: 4px;
+    border: 2px dashed var(--paper-line);
+    background: rgba(255,255,255,0.6);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    font-family: var(--mono);
+    font-size: 10.5px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    text-align: center;
+    padding: 10px;
+    flex-shrink: 0;
+  }
+  .avatar-placeholder svg{ width: 30px; height: 30px; color: var(--paper-line); }
+  /* Fallback exibido automaticamente (via onerror) enquanto a foto real ainda não existe no servidor */
+  .avatar-placeholder-fallback{
+    display: none;
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    border-radius: 4px;
+    border: 2px dashed var(--paper-line);
+    background: rgba(255,255,255,0.6);
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    font-family: var(--mono);
+    font-size: 10.5px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    text-align: center;
+    padding: 10px;
+    flex-shrink: 0;
+  }
+  .avatar-placeholder-fallback svg{ width: 30px; height: 30px; color: var(--paper-line); }
+  /* Quando substituir por foto real: <img class="avatar-placeholder" style="border-style:solid;object-fit:cover;" src="foto-professor.jpg" alt="Nome do professor"> */
+  .perfil-selo{
+    position: absolute;
+    bottom: 12px;
+    right: 12px;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--brick);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--mono);
+    font-size: 8.5px;
+    text-align: center;
+    line-height: 1.1;
+    letter-spacing: 0.02em;
+    box-shadow: 0 6px 14px -4px rgba(200,29,37,0.55);
+    border: 2px solid #fff;
+    animation: selo-respirar 7s ease-in-out infinite;
+  }
+  @media (prefers-reduced-motion: reduce){ .perfil-selo{ animation: none; } }
+  .perfil-info{
+    padding: 26px 30px 26px 34px;
+    min-width: 220px;
+  }
+  @media (max-width: 560px){
+    .perfil{ grid-template-columns: 1fr; }
+    .perfil::before{ display: none; }
+    .perfil-foto{ padding: 22px 22px 0; justify-content: flex-start; }
+    .avatar-placeholder{ width: 130px; aspect-ratio: 3/4; }
+    .perfil-info{ padding: 18px 22px 26px; }
+  }
+
+  /* ========================================================
+     MICROINTERAÇÕES / SCROLL REVEAL
+     ======================================================== */
+  .reveal{
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity .7s ease, transform .7s ease;
+  }
+  .reveal.in-view{ opacity: 1; transform: translateY(0); }
+
+  .dossie, .plano, .depoimento, .protocolo, .perfil{
+    transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease;
+  }
+  .plano:hover{
+    transform: translateY(-6px);
+    box-shadow: 0 24px 44px -18px rgba(29,62,124,0.35);
+  }
+  .plano.destaque-plano:hover{ border-top-color: var(--gold-light); }
+  .depoimento:hover{
+    transform: translateY(-5px);
+    box-shadow: 0 22px 40px -18px rgba(29,62,124,0.32);
+  }
+  .destaque-chip{ transition: transform .2s ease, box-shadow .2s ease; }
+  .destaque-chip:hover{ transform: translateY(-3px); box-shadow: 0 10px 20px -10px rgba(29,62,124,0.3); }
+
+  .botao{ position: relative; overflow: hidden; }
+  .botao:hover{ transform: translateY(-2px); box-shadow: 0 14px 28px -12px rgba(224,105,26,0.5); }
+
+  .plano-cta{
+    display: inline-block;
+    margin-top: 16px;
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--text-light);
+    border: 1px solid var(--ink-3);
+    padding: 10px 16px;
+    width: 100%;
+    text-align: center;
+    transition: background .15s ease, color .15s ease, border-color .15s ease;
+  }
+  .plano.destaque-plano .plano-cta{
+    background: var(--gold);
+    color: var(--ink);
+    border-color: var(--gold);
+  }
+  .plano-cta:hover{ background: var(--text-light); color: #fff; border-color: var(--text-light); }
+  .plano.destaque-plano .plano-cta:hover{ background: var(--gold-light); border-color: var(--gold-light); color: var(--ink); }
+</style>
+</head>
+<body>
+
+  <!-- Menu flutuante: apenas logomarca + CTA de compra. Substituir logo.png pela logomarca real (PNG, fundo transparente) -->
+  <nav class="nav-flutuante" id="nav-flutuante">
+    <div class="nav-flutuante-inner">
+      <img src="logoricardo.webp" alt="Ricardo Pereira" class="nav-logo">
+      <a href="#planos" class="nav-cta">Garantir minha vaga</a>
+    </div>
+  </nav>
+
+  <!-- Ticker duplicado para permitir o loop contínuo (marquee em CSS puro) -->
+  <div class="faixa-oficial">
+    <div class="faixa-trilho" aria-hidden="false">
+      <span>TRT · TURMA 2026</span><span>MENTORIA DE REDAÇÃO</span><span>TÉCNICO E ANALISTA</span><span>VAGAS LIMITADAS</span>
+      <span>TRT · TURMA 2026</span><span>MENTORIA DE REDAÇÃO</span><span>TÉCNICO E ANALISTA</span><span>VAGAS LIMITADAS</span>
+    </div>
+  </div>
+
+  <header class="hero">
+    <!-- Fundo do hero: gradientes escuros + textura em CSS -->
+    <div class="hero-bg" id="hero-bg" aria-hidden="true"></div>
+    <div class="hero-orb hero-orb-1" aria-hidden="true"></div>
+    <div class="hero-orb hero-orb-2" aria-hidden="true"></div>
+
+    <!-- Foto do professor: full-bleed, sem moldura, dissolvendo no fundo escuro.
+         Trocar o src pela foto real (corpo inteiro ou busto, boa iluminação,
+         olhando para a câmera — sem fundo de estúdio; o degradê já integra
+         a foto ao restante do hero, então uma foto "solta" funciona bem aqui). -->
+    <div class="hero-foto-bg">
+      <img src="ricardo_foto_header.webp" alt="Ricardo Pereira" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+      <div class="hero-foto-placeholder" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+        Ricardo Pereira
+      </div>
+      <div class="hero-foto-fade" aria-hidden="true"></div>
+    </div>
+
+    <div class="sash">TRT · 2026</div>
+
+    <div class="wrap">
+      <div class="hero-texto">
+        <div class="eyebrow"><span class="eyebrow-pill">Mentoria de Redação</span></div>
+        <h1 class="anim-entrada" style="animation-delay:.05s">A redação define a sua aprovação.</h1>
+        <p class="hero-tagline anim-entrada" style="animation-delay:.15s">Você escreve, nós corrigimos.</p>
+        <p class="lead anim-entrada" style="animation-delay:.25s">Mentoria estruturada para o que sua prova de <span class="marca-trt">TRT</span> realmente cobra.</p>
+
+        <div class="destaques anim-entrada" style="animation-delay:.45s">
+          <div class="destaque-chip vermelho"><b>TRT</b>Cargo Técnico</div>
+          <div class="destaque-chip laranja"><b>7 dias</b>prazo de correção</div>
+          <div class="destaque-chip azul"><b>30 vagas</b>turma 2026</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="artigo secao-clara-a">
+    <div class="wrap">
+      <div class="artigo-num">Art. 1º <span class="tag-trt">TRT</span></div>
+      <h2>O que você treina</h2>
+
+      <div class="dossie destaque">
+        <h3>Cargo: Técnico</h3>
+        <p>Sua prova cobra redação argumentativa. Você treina exatamente esse gênero, do zero à estrutura que a banca espera.</p>
+        <ul>
+          <li>Propostas e redações 100% argumentativas</li>
+          <li>Correção individual com foco em tese, argumentação e coesão</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="artigo secao-clara-b">
+    <div class="wrap">
+      <div class="artigo-num">Art. 2º <span class="tag-trt">TRT</span></div>
+      <h2>Nosso diferencial</h2>
+      <p class="tagline-diferencial">Correção de nível TRT. <span class="realce-gold">Repertório que aprova.</span></p>
+      <p class="artigo-subtitulo" style="margin-top: 0;">Você não recebe apenas uma nota. Entende onde errou, como melhorar e com o que argumentar.</p>
+
+      <!-- Mockup (1118×581): trocar o src pela imagem real da correção/plataforma -->
+      <div class="mockup-frame" style="aspect-ratio: 1118 / 581;">
+        <img src="mockup.webp" alt="Exemplo de correção de redação nível TRT" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+        <div class="mockup-placeholder" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 16l5-5 4 4 5-6 4 5"/></svg>
+          Mockup da correção (1118 × 581)
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Entrega gratuita (Marketing 5.0: reduzir fricção antes do preço — valor primeiro,
+       compromisso depois. Entregar algo completo e útil de graça, no momento certo do
+       funil, constrói confiança suficiente para a decisão de compra que vem em seguida). -->
+  <section class="artigo secao-clara-a">
+    <div class="wrap">
+      <div class="artigo-num">Art. 3º <span class="tag-trt">TRT</span></div>
+      <h2>Comece agora, sem custo</h2>
+      <p class="tagline-diferencial">Curso de REDAÇÃO NA PRÁTICA 100% gratuito. De 789,00 <span class="realce-gold">  por R$ 0,00</span></p>
+      <p class="artigo-subtitulo" style="margin-top: 0;">Antes de decidir por um plano, assista ao curso completo e sinta como funciona a metodologia — no seu tempo, do jeito que fizer mais sentido pra você.</p>
+
+      <div class="destaques" style="margin: 0 0 4px; max-width: 100%; grid-template-columns: repeat(3, 1fr);">
+        <div class="destaque-chip azul"><b>Aulas</b>100% gravadas</div>
+        <div class="destaque-chip laranja"><b>Material</b>de apoio em PDF</div>
+        <div class="destaque-chip vermelho"><b>Acesso</b>imediato</div>
+      </div>
+
+      <!-- Mockup (1500×760): trocar o src pela imagem real do material didático -->
+      <div class="mockup-frame" style="aspect-ratio: 1500 / 760;">
+        <img src="mockup-material-didatico.webp" alt="Curso de redação gravado — material didático gratuito" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+        <div class="mockup-placeholder" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 16l5-5 4 4 5-6 4 5"/></svg>
+          Mockup do material didático (1500 × 760)
+        </div>
+      </div>
+
+      
+    </div>
+  </section>
+
+  <section class="artigo secao-clara-b" id="planos">
+    <div class="wrap">
+      <div class="artigo-num">Art. 4º <span class="tag-trt">TRT</span></div>
+      <h2>Planos e investimento</h2>
+      <p class="artigo-subtitulo">Correção individual com foco em gramática, estrutura e conteúdo.</p>
+
+      <div class="planos">
+        <div class="plano">
+          <div class="duracao">1 mês</div>
+          <div class="preco">R$ 389<span>/ pagamento único</span></div>
+          <ul>
+            <li>Teoria gravada</li>
+            <li>3 aulas ao vivo</li>
+            <li>3 propostas + 3 redações corrigidas</li>
+            <li>Gabarito comentado / modelo de redação</li>
+          </ul>
+          <a href="https://chk.eduzz.com/8017VPBK07" class="plano-cta">Escolher este plano</a>
+        </div>
+        <div class="plano destaque-plano">
+          <span class="badge-economia">Mais econômico</span>
+          <div class="duracao">2 meses</div>
+          <div class="preco">R$ 589<span>/ pagamento único</span></div>
+          <ul>
+            <li>Teoria gravada</li>
+            <li>6 aulas ao vivo</li>
+            <li>6 propostas + 6 redações corrigidas</li>
+            <li>Gabarito comentado / modelo de redação</li>
+          </ul>
+          <div class="economia">Economia de R$ 189 em relação a 2x o plano de 1 mês</div>
+          <a href="https://chk.eduzz.com/VWGN3A6R07" class="plano-cta">Escolher este plano</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="artigo secao-clara-a">
+    <div class="wrap">
+      <div class="artigo-num">Art. 5º <span class="tag-trt">TRT</span></div>
+      <h2>Prazos e turmas</h2>
+
+      <div class="grid-confianca">
+        <div class="item-confianca">
+          <div class="rotulo">Formato</div>
+          <div class="valor">Curso on-line</div>
+        </div>
+        <div class="item-confianca">
+          <div class="rotulo">Liberação do conteúdo</div>
+          <div class="valor">Na matrícula</div>
+        </div>
+        <div class="item-confianca">
+          <div class="rotulo">Aulas ao vivo</div>
+          <div class="valor">Sábados, 9h às 10h</div>
+        </div>
+      </div>
+
+      <div class="dossie" style="margin-top:24px;">
+        <h3>Datas das turmas</h3>
+        <ul>
+          <li><strong>TURMAS DE 1 MÊS</strong> — dias 19 e 26 de setembro e 3 de outubro</li>
+          <li><strong>TURMAS DE 2 MESES</strong> — dias 19 e 26 de setembro e 3, 10, 17 e 24 de outubro</li>
+        </ul>
+        <p style="margin-top:10px;">O plano de 1 mês entra automaticamente na turma de setembro. O plano de 2 meses cobre os dois blocos, setembro e outubro.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SUBSTITUIR: dados reais do professor (nome, credenciais, foto e bio) ===== -->
+  <section class="artigo secao-clara-b">
+    <div class="wrap">
+      <div class="artigo-num">Art. 6º <span class="tag-trt">TRT</span></div>
+      <h2>Quem corrige sua redação</h2>
+
+      <div class="perfil reveal">
+        <div class="perfil-foto">
+          <img class="avatar-placeholder" style="border-style:solid;object-fit:cover;" src="ricardo_foto_site.webp" alt="Ricardo Pereira" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+          <div class="avatar-placeholder-fallback" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+            Foto do<br>professor
+          </div>
+          <div class="perfil-selo" aria-hidden="true">TRT<br>2026</div>
+        </div>
+        <div class="perfil-info">
+          <h3>Ricardo Pereira</h3>
+          <div class="perfil-cargo">Professor de Língua Portuguesa e Redação</div>
+          <p>Professor de língua portuguesa e redação para concursos há mais de 15 anos. Já preparou centenas de alunos aprovados em concursos por todo o país — incluindo TRTs. Além de professor, atua na elaboração e correção oficial de provas de concursos, o que dá visão direta de como as bancas avaliam uma redação.</p>
+          <ul class="perfil-credenciais">
+            <li>15+ anos de experiência</li>
+            <li>Elaborador e corretor oficial de provas</li>
+            <li>Centenas de aprovados em TRTs</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SUBSTITUIR: depoimentos reais de alunos (texto, nome e resultado) ===== -->
+  <section class="artigo secao-clara-a">
+    <div class="wrap">
+      <div class="artigo-num">Art. 7º <span class="tag-trt">TRT</span></div>
+      <h2>Depoimentos</h2>
+
+      <!-- Depoimentos em vídeo do YouTube — já configurados com os 4 vídeos reais.
+           A thumbnail é buscada automaticamente direto do YouTube. Falta só trocar
+           o texto "[Nome do Aluno] · [Resultado]" de cada legenda pelo nome e
+           resultado reais de cada aluno(a). -->
+      <div class="depoimentos-video-grid">
+        <a class="depoimento-video" href="https://www.youtube.com/watch?v=jk8_QH5-do8" target="_blank" rel="noopener" aria-label="Assistir depoimento em vídeo 1">
+          <img src="https://img.youtube.com/vi/jk8_QH5-do8/hqdefault.jpg" alt="Depoimento em vídeo de aluno(a) aprovado(a)" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+          <div class="thumb-fallback" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9l5 3-5 3z"/></svg>
+            Vídeo do<br>depoimento
+          </div>
+          <div class="play-camada" aria-hidden="true">
+            <div class="play-botao">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+            </div>
+          </div>
+          <div class="legenda">[Nome do Aluno] · [Resultado]</div>
+        </a>
+
+        <a class="depoimento-video" href="https://www.youtube.com/watch?v=E4AtRP3iehk" target="_blank" rel="noopener" aria-label="Assistir depoimento em vídeo 2">
+          <img src="https://img.youtube.com/vi/E4AtRP3iehk/hqdefault.jpg" alt="Depoimento em vídeo de aluno(a) aprovado(a)" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+          <div class="thumb-fallback" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9l5 3-5 3z"/></svg>
+            Vídeo do<br>depoimento
+          </div>
+          <div class="play-camada" aria-hidden="true">
+            <div class="play-botao">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+            </div>
+          </div>
+          <div class="legenda">[Nome do Aluno] · [Resultado]</div>
+        </a>
+
+        <a class="depoimento-video" href="https://www.youtube.com/watch?v=6sV0yvjhBWc" target="_blank" rel="noopener" aria-label="Assistir depoimento em vídeo 3">
+          <img src="https://img.youtube.com/vi/6sV0yvjhBWc/hqdefault.jpg" alt="Depoimento em vídeo de aluno(a) aprovado(a)" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+          <div class="thumb-fallback" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9l5 3-5 3z"/></svg>
+            Vídeo do<br>depoimento
+          </div>
+          <div class="play-camada" aria-hidden="true">
+            <div class="play-botao">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+            </div>
+          </div>
+          <div class="legenda">[Nome do Aluno] · [Resultado]</div>
+        </a>
+
+        <a class="depoimento-video" href="https://www.youtube.com/watch?v=vBwvU3-sW4Y" target="_blank" rel="noopener" aria-label="Assistir depoimento em vídeo 4">
+          <img src="https://img.youtube.com/vi/vBwvU3-sW4Y/hqdefault.jpg" alt="Depoimento em vídeo de aluno(a) aprovado(a)" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+          <div class="thumb-fallback" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9l5 3-5 3z"/></svg>
+            Vídeo do<br>depoimento
+          </div>
+          <div class="play-camada" aria-hidden="true">
+            <div class="play-botao">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+            </div>
+          </div>
+          <div class="legenda">[Nome do Aluno] · [Resultado]</div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="artigo secao-escura">
+    <div class="wrap">
+      <div class="artigo-num">Art. 8º <span class="tag-trt">TRT</span></div>
+      <h2>Vagas</h2>
+
+      <div class="protocolo">
+        <div>
+          <div class="senha-rotulo">Senha de matrícula</div>
+          <!-- id="vagas-restantes": atualizar dinamicamente com o nº real de vagas já preenchidas -->
+          <div class="senha-numero" id="vagas-restantes" data-target="7">00<span>/ 30</span></div>
+        </div>
+        <div class="senha-nota">Turma única, vagas limitadas para o cargo de Técnico. Encerra ao atingir 30 matrículas.</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="cta-final secao-escura">
+    <div class="wrap">
+      <h2>Garanta sua vaga na turma <span class="tag-trt">TRT</span></h2>
+      <p>Mentoria de Redação — Técnico, a partir de R$ 389.</p>
+      <a class="botao" href="https://chk.eduzz.com/8017VPBK07" style="margin-right:12px;">Começar — 1 mês (R$ 389)</a>
+      <a class="botao" href="https://chk.eduzz.com/VWGN3A6R07">Começar — 2 meses (R$ 589)</a>
+    </div>
+  </div>
+
+  <footer class="secao-escura">
+    Mentoria de Redação <span class="marca-trt">TRT</span> — vagas limitadas, turma com data marcada
+  </footer>
+
+  <!-- Botão flutuante do WhatsApp -->
+  <a
+    class="wa-flutuante"
+    href="https://wa.me/5562993721149?text=Quero%20falar%20com%20o%20time"
+    target="_blank"
+    rel="noopener"
+    aria-label="Falar com o time no WhatsApp"
+    title="Falar com o time no WhatsApp"
+  >
+    <span class="wa-ping" aria-hidden="true"></span>
+    <svg viewBox="0 0 448 512" aria-hidden="true"><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/></svg>
+  </a>
+
+  <!-- Barra fixa de compra (mobile) -->
+  <div class="barra-mobile">
+    <a href="#planos">Garantir minha vaga na turma TRT</a>
+  </div>
+
+  <script>
+    // Menu flutuante: aplica sombra/fundo sólido ao rolar a página
+    var navFlutuante = document.getElementById('nav-flutuante');
+    function atualizarNav(){
+      if (window.scrollY > 12) navFlutuante.classList.add('scrolled');
+      else navFlutuante.classList.remove('scrolled');
+    }
+    atualizarNav();
+    window.addEventListener('scroll', atualizarNav, { passive: true });
+
+    // Paralaxe suave na imagem de fundo do hero
+    var heroBg = document.getElementById('hero-bg');
+    var reduzMovimento = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (heroBg && !reduzMovimento){
+      var ticking = false;
+      window.addEventListener('scroll', function(){
+        if (!ticking){
+          window.requestAnimationFrame(function(){
+            var deslocamento = window.scrollY * 0.18;
+            heroBg.style.transform = 'translateY(' + deslocamento + 'px)';
+            ticking = false;
+          });
+          ticking = true;
+        }
+      }, { passive: true });
+    }
+
+    // Scroll reveal progressivo (se o navegador não suportar, o conteúdo permanece visível)
+    if ('IntersectionObserver' in window){
+      var alvosReveal = document.querySelectorAll(
+        '.artigo h2, .dossie, .plano, .depoimento, .depoimento-video, .protocolo, .perfil, .grid-confianca, .mockup-frame'
+      );
+      alvosReveal.forEach(function(el){ el.classList.add('reveal'); });
+
+      var observador = new IntersectionObserver(function(entries){
+        entries.forEach(function(entry){
+          if (entry.isIntersecting){
+            entry.target.classList.add('in-view');
+            observador.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+
+      alvosReveal.forEach(function(el){ observador.observe(el); });
+
+      // Contagem animada da senha de matrícula (vagas preenchidas)
+      var senhaEl = document.getElementById('vagas-restantes');
+      if (senhaEl){
+        var alvo = parseInt(senhaEl.getAttribute('data-target'), 10) || 0;
+        var sufixoEl = senhaEl.querySelector('span');
+        var sufixoHTML = sufixoEl ? sufixoEl.outerHTML : '';
+        var observadorSenha = new IntersectionObserver(function(entries){
+          entries.forEach(function(entry){
+            if (entry.isIntersecting){
+              var inicio = null;
+              var duracao = 1100;
+              function passo(timestamp){
+                if (!inicio) inicio = timestamp;
+                var progresso = Math.min((timestamp - inicio) / duracao, 1);
+                var valorAtual = Math.floor(progresso * alvo);
+                senhaEl.innerHTML = String(valorAtual).padStart(2, '0') + sufixoHTML;
+                if (progresso < 1) window.requestAnimationFrame(passo);
+                else senhaEl.innerHTML = String(alvo).padStart(2, '0') + sufixoHTML;
+              }
+              window.requestAnimationFrame(passo);
+              observadorSenha.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.5 });
+        observadorSenha.observe(senhaEl);
+      }
+    }
+  </script>
+
+</body>
+</html>
