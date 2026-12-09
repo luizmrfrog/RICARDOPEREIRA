@@ -2,16 +2,16 @@
 
 .reta-hero { padding-bottom: 0; }
 .reta-hero .badge::before { content: none; }
-.reta-hero .hero-grid { align-items: center; }
+.reta-hero .hero-grid { align-items: center; grid-template-columns: 1.28fr .72fr; }
 .reta-hero .essay-card { align-self: center; max-height: min(72vh, 640px); }
 @media (max-width: 980px) {
-  .reta-hero .hero-grid { grid-template-columns: 1.05fr .78fr; gap: 24px; align-items: end; }
+  .reta-hero .hero-grid { grid-template-columns: 1.35fr .7fr; gap: 24px; align-items: end; }
   .reta-hero .essay-card { width: 100%; margin: 0; transform: rotate(1.2deg); }
 }
 @media (max-width: 640px) {
   .reta-hero .hero-grid { grid-template-columns: 1fr; gap: 20px; align-items: start; }
   .reta-hero .essay-card { width: min(58vw, 220px); max-height: none; margin: 0 auto; transform: none; }
-  .reta-hero h1 { max-width: none; }
+  .reta-hero h1 { max-width: none; font-size: clamp(1.65rem, 7.4vw, 2.1rem); }
   .reta-hero .lead { font-size: .98rem; }
 }
 .reta-kicker {
@@ -23,7 +23,28 @@
   text-transform: uppercase;
   color: var(--gold-light);
 }
-.reta-hero h1 { max-width: 12ch; }
+.reta-hero h1 {
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 0.22em;
+  max-width: none;
+  white-space: nowrap;
+}
+.logo-cebraspe {
+  display: inline-block;
+  height: 1.28em;
+  width: auto;
+  max-width: none;
+  margin: 0 0.14em;
+  vertical-align: -0.22em;
+}
+.reta-hero h1 .logo-cebraspe {
+  display: block;
+  flex: 0 0 auto;
+  height: 1.456em;
+  margin: 0;
+}
 .reta-fatos {
   display: flex;
   flex-wrap: wrap;
