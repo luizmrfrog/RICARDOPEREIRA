@@ -1,0 +1,409 @@
+/* Reta Final Cebraspe — estende a identidade de styles.css */
+
+.reta-hero { padding-bottom: 0; }
+.reta-hero .badge::before { content: none; }
+.reta-hero .hero-grid { align-items: center; }
+.reta-hero .essay-card { align-self: center; max-height: min(72vh, 640px); }
+@media (max-width: 980px) {
+  .reta-hero .hero-grid { grid-template-columns: 1.05fr .78fr; gap: 24px; align-items: end; }
+  .reta-hero .essay-card { width: 100%; margin: 0; transform: rotate(1.2deg); }
+}
+@media (max-width: 640px) {
+  .reta-hero .hero-grid { grid-template-columns: 1fr 38%; gap: 12px; align-items: end; }
+  .reta-hero .essay-card { width: 100%; max-height: none; transform: none; }
+  .reta-hero h1 { max-width: none; }
+  .reta-hero .lead { font-size: .98rem; }
+}
+.reta-kicker {
+  margin: 0 0 10px;
+  font-family: var(--mono);
+  font-size: .78rem;
+  font-weight: 500;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--gold-light);
+}
+.reta-hero h1 { max-width: 12ch; }
+.reta-fatos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  list-style: none;
+  margin: 0 0 28px;
+  padding: 0;
+}
+.reta-fatos li {
+  min-width: 180px;
+  padding: 12px 16px;
+  border: 1px solid rgba(255, 255, 255, .16);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, .08);
+  color: var(--white);
+  font-size: .95rem;
+  line-height: 1.35;
+}
+.reta-fatos span {
+  display: block;
+  margin-bottom: 4px;
+  font-family: var(--mono);
+  font-size: .68rem;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--gold-light);
+}
+.reta-nota {
+  margin: 16px 0 0;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 1.05rem;
+  color: var(--gold-light);
+}
+
+.reta-grade {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
+}
+.reta-alvo {
+  position: relative;
+  padding: 28px 24px 24px;
+  border: 1px solid rgba(255, 255, 255, .8);
+  border-top: 5px solid var(--red);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, .72);
+  box-shadow: 0 14px 30px -22px rgba(19, 34, 68, .4);
+}
+.reta-alvo:nth-child(2) { border-top-color: var(--navy); }
+.reta-sigla {
+  display: inline-block;
+  margin-bottom: 12px;
+  font-family: var(--mono);
+  font-size: .75rem;
+  font-weight: 500;
+  letter-spacing: .06em;
+  color: var(--red-ink);
+}
+.reta-alvo:nth-child(2) .reta-sigla { color: var(--navy); }
+.reta-alvo h3 {
+  margin: 0 0 10px;
+  font-family: var(--serif);
+  font-size: 1.45rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--navy);
+}
+.reta-alvo p {
+  margin: 0;
+  color: var(--slate);
+  font-size: .95rem;
+  line-height: 1.55;
+}
+
+.reta-provas {
+  list-style: none;
+  margin: 28px 0 0;
+  padding: 0;
+  border-top: 1px solid var(--line);
+}
+.reta-provas li {
+  display: grid;
+  grid-template-columns: minmax(180px, 280px) 1fr;
+  gap: 8px 24px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--line);
+}
+.reta-provas strong {
+  font-family: var(--serif);
+  font-size: 1.12rem;
+  font-weight: 600;
+  color: var(--navy);
+}
+.reta-provas span {
+  color: var(--slate);
+  font-size: .95rem;
+  line-height: 1.45;
+}
+.reta-subtitulo {
+  margin: 36px 0 0;
+  font-family: var(--serif);
+  font-size: 1.35rem;
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--navy);
+}
+.reta-ponte {
+  margin: 22px 0 0;
+  max-width: 62ch;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 1.15rem;
+  line-height: 1.45;
+  color: var(--navy);
+}
+
+.reta-agenda {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 16px;
+}
+.reta-bloco {
+  display: grid;
+  grid-template-columns: 64px 1fr;
+  gap: 8px 18px;
+  margin: 0;
+  padding: 22px 22px 20px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--white);
+  box-shadow: 0 16px 34px -26px rgba(19, 34, 68, .5);
+}
+.reta-num {
+  grid-row: 1 / span 3;
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--navy);
+  color: var(--white);
+  font-family: var(--mono);
+  font-size: .78rem;
+}
+.reta-bloco:nth-child(2) .reta-num { background: var(--red-ink); }
+.reta-bloco:nth-child(3) .reta-num {
+  background: var(--navy);
+  box-shadow: 0 0 0 3px var(--white), 0 0 0 5px var(--gold);
+}
+.reta-bloco h3 {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: clamp(1.35rem, 2vw, 1.7rem);
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--navy);
+}
+.reta-quando {
+  justify-self: start;
+  margin: 0;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(19, 34, 68, .05);
+  color: var(--slate);
+  font-size: .75rem;
+  font-weight: 500;
+}
+.reta-bloco p:last-child {
+  margin: 4px 0 0;
+  color: var(--slate);
+  font-size: .95rem;
+  line-height: 1.55;
+}
+
+.reta-bonus {
+  display: grid;
+  grid-template-columns: 1.1fr .9fr;
+  gap: 28px;
+  align-items: center;
+  padding: 28px;
+  border: 1px solid var(--line);
+  border-left: 6px solid var(--gold);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, .72);
+}
+.reta-bonus h3 {
+  margin: 0 0 10px;
+  font-family: var(--serif);
+  font-size: 1.45rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--navy);
+}
+.reta-bonus p { margin: 0; color: var(--slate); line-height: 1.6; }
+.reta-bonus ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.reta-bonus li {
+  padding: 12px 0;
+  border-bottom: 1px dashed var(--line);
+  color: var(--ink);
+  font-size: .98rem;
+}
+.reta-bonus li:last-child { border-bottom: none; }
+
+.reta-quem { max-width: 68ch; }
+
+.reta-fecha {
+  display: grid;
+  grid-template-columns: .9fr 1.1fr;
+  gap: 36px;
+  align-items: start;
+}
+.reta-form {
+  position: relative;
+  padding: 28px 24px 24px;
+  border: 1px solid var(--line);
+  border-top: 5px solid var(--red);
+  border-radius: 16px;
+  background: var(--white);
+  box-shadow: 0 18px 40px -24px rgba(19, 34, 68, .45);
+}
+.reta-form h3 {
+  margin: 0 0 6px;
+  font-family: var(--serif);
+  font-size: 1.45rem;
+  font-weight: 600;
+  color: var(--navy);
+}
+.reta-form > p {
+  margin: 0 0 18px;
+  color: var(--slate);
+  font-size: .92rem;
+  line-height: 1.5;
+}
+.reta-campos {
+  display: grid;
+  gap: 14px;
+}
+.reta-campo { display: grid; gap: 6px; }
+.reta-campo label {
+  font-size: .84rem;
+  font-weight: 600;
+  color: var(--navy);
+}
+.reta-campo input,
+.reta-campo select {
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 14px;
+  border: 1.5px solid var(--line);
+  border-radius: 12px;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  font-size: 1rem;
+}
+.reta-campo input:focus-visible,
+.reta-campo select:focus-visible { outline-offset: 2px; }
+.reta-campo input[aria-invalid="true"],
+.reta-campo select[aria-invalid="true"] { border-color: var(--red-ink); }
+.reta-honeypot {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+.reta-erro {
+  margin: 0 0 14px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: rgba(156, 28, 18, .08);
+  color: var(--red-ink);
+  font-size: .9rem;
+  line-height: 1.4;
+}
+.reta-form .cta-btn {
+  width: 100%;
+  min-height: 52px;
+  margin-top: 16px;
+  text-align: center;
+}
+.reta-form .cta-btn:disabled { opacity: .7; cursor: wait; }
+.reta-privacidade {
+  margin: 12px 0 0;
+  color: var(--slate);
+  font-size: .8rem;
+  line-height: 1.45;
+}
+
+.reta-obrigado { padding: 72px 0 96px; }
+.reta-cartao {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 40px 36px 32px;
+  border: 1px solid var(--line);
+  border-top: 5px solid var(--gold);
+  border-radius: 18px;
+  background: var(--white);
+  box-shadow: 0 24px 48px -28px rgba(19, 34, 68, .4);
+}
+.reta-cartao h1 {
+  margin: 0 0 14px;
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: clamp(2rem, 4vw, 2.7rem);
+  line-height: 1.12;
+  color: var(--navy);
+}
+.reta-cartao > p,
+.reta-aviso p,
+.reta-grupo p {
+  margin: 0 0 14px;
+  color: var(--slate);
+  font-size: 1.02rem;
+  line-height: 1.6;
+}
+.reta-cartao .reta-fatos { margin: 8px 0 22px; }
+.reta-cartao .reta-fatos li {
+  background: var(--paper);
+  border-color: var(--line);
+  color: var(--navy);
+}
+.reta-cartao .reta-fatos span { color: var(--red-ink); }
+.reta-bonus-chamada {
+  margin: 0 0 22px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: rgba(255, 180, 0, .16);
+  color: var(--navy);
+  font-weight: 600;
+}
+.reta-grupo,
+.reta-aviso {
+  margin: 0 0 18px;
+  padding-top: 8px;
+}
+.reta-grupo h2,
+.reta-aviso h2 {
+  margin: 0 0 8px;
+  font-family: var(--serif);
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: var(--navy);
+}
+.reta-aviso {
+  padding: 16px 18px;
+  border-left: 4px solid var(--navy);
+  border-radius: 0 12px 12px 0;
+  background: var(--paper);
+}
+.reta-fecha-frase {
+  margin: 8px 0 22px;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 1.25rem;
+  color: var(--navy);
+}
+.reta-cartao .cta-btn {
+  display: inline-flex;
+  min-height: 56px;
+  padding: 16px 28px;
+  font-size: 1.05rem;
+}
+
+@media (max-width: 860px) {
+  .reta-grade,
+  .reta-bonus,
+  .reta-fecha { grid-template-columns: 1fr; }
+  .reta-provas li { grid-template-columns: 1fr; gap: 4px; }
+  .reta-cartao { padding: 32px 18px 24px; }
+}
+@media (max-width: 420px) {
+  .reta-bloco { grid-template-columns: 48px 1fr; padding: 18px 14px; }
+  .reta-fatos li { min-width: 0; width: 100%; }
+}

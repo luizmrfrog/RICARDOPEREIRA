@@ -28,7 +28,7 @@ jobs:
       - name: Prepare production files
         run: |
           mkdir -p _site
-          cp index.html .nojekyll _site/
+          cp index.html retafinal.html obrigado_retafinal.html .nojekyll _site/
           cp -R css js images _site/
 
       - name: Setup Pages
