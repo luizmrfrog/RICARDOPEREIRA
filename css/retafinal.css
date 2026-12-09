@@ -9,8 +9,8 @@
   .reta-hero .essay-card { width: 100%; margin: 0; transform: rotate(1.2deg); }
 }
 @media (max-width: 640px) {
-  .reta-hero .hero-grid { grid-template-columns: 1fr 38%; gap: 12px; align-items: end; }
-  .reta-hero .essay-card { width: 100%; max-height: none; transform: none; }
+  .reta-hero .hero-grid { grid-template-columns: 1fr; gap: 20px; align-items: start; }
+  .reta-hero .essay-card { width: min(58vw, 220px); max-height: none; margin: 0 auto; transform: none; }
   .reta-hero h1 { max-width: none; }
   .reta-hero .lead { font-size: .98rem; }
 }
@@ -57,6 +57,25 @@
   font-style: italic;
   font-size: 1.05rem;
   color: var(--gold-light);
+}
+.reta-parceiros {
+  --logo-h: 46px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  list-style: none;
+  margin: 14px 0 0;
+  padding: 0;
+}
+.reta-parceiros li { margin: 0; padding: 0; }
+.reta-parceiros img { display: block; width: auto; height: var(--logo-h); }
+.reta-parceiros .parceiro-gabaritando {
+  height: auto;
+  width: calc(var(--logo-h) * 223 / 64);
+}
+@media (max-width: 640px) {
+  .reta-parceiros { --logo-h: 42px; gap: 8px 14px; margin-top: 16px; }
 }
 
 .reta-grade {
